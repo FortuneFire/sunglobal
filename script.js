@@ -75,14 +75,13 @@ if (heroSlides.length > 1 && !reducedMotion) {
    Active Navigation
 ========================= */
 
-const currentPage =
-  window.location.pathname.split("/").pop() || "index.html";
+const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 
 const solutionPages = [
-  "protection.html",
-  "investments.html",
-  "retirement.html",
-  "structured-investments.html"
+  "/solutions/protection/",
+  "/solutions/investments/",
+  "/solutions/retirement/",
+  "/solutions/structured-investments/"
 ];
 
 document
@@ -91,9 +90,9 @@ document
     const page = link.dataset.page || "";
 
     const shouldHighlight =
-      page === currentPage ||
+      page === currentPath ||
       (
-        solutionPages.includes(currentPage) &&
+        solutionPages.includes(currentPath) &&
         link.classList.contains("dropdown-toggle")
       );
 
