@@ -6,6 +6,10 @@
 
 RewriteEngine On
 
+# Redirect www to the preferred non-www domain
+RewriteCond %{HTTP_HOST} ^www\.sunglobal\.africa$ [NC]
+RewriteRule ^ https://sunglobal.africa%{REQUEST_URI} [R=301,L]
+
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://sunglobal.africa%{REQUEST_URI} [R=301,L]
 
