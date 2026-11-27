@@ -1,10 +1,12 @@
 /* =========================================================
-   HOMEPAGE — HERO
+   SUN GLOBAL ADVISORY SERVICES â€” PAGE-SPECIFIC STYLES
+   Homepage sections and Contact page styles.
+   Shared responsive rules remain in styles.css because they
+   contain selectors used across multiple pages.
    ========================================================= */
 
-
 /* =========================================================
-   HOMEPAGE HERO
+   6. HOMEPAGE HERO
    ========================================================= */
 
 .hero {
@@ -110,7 +112,8 @@
   transform: rotate(-3deg);
 }
 
-.hero-tag i {
+.hero-tag i,
+.image-quote i {
   display: block;
   width: 78px;
   height: 3px;
@@ -119,69 +122,551 @@
   transform: rotate(-7deg);
 }
 
-/* Tablet */
-@media (max-width: 1024px) {
-  .hero h1,
-  .hero-slide-heading {
-    font-size: 46px;
-  }
+/* =========================================================
+   7. QUICK LINKS
+   ========================================================= */
+
+.quick-links {
+  background: #fbfaf6;
+  border-bottom: 1px solid #eee;
 }
 
-/* Mobile */
-@media (max-width: 760px) {
-  .hero {
-    min-height: 680px;
-  }
-
-  .hero-image {
-    background-position: 63% center;
-  }
-
-  .hero-content {
-    padding-top: 75px;
-  }
-
-  .hero-copy-carousel {
-    min-height: 360px;
-  }
-
-  .hero h1,
-  .hero-slide-heading {
-    font-size: 42px;
-  }
-
-  .hero-copy {
-    font-size: 14px;
-  }
-
-  .hero-tag {
-    right: 25px;
-    bottom: 28px;
-    font-size: 22px;
-  }
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* Small mobile */
-@media (max-width: 480px) {
-  .hero h1,
-  .hero-slide-heading {
-    font-size: 36px;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
+.quick-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+  min-height: 132px;
+  padding: 16px;
+  border-right: 1px solid var(--line);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
 }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide {
-    transition: none;
-  }
+.quick-card:first-child {
+  border-left: 1px solid var(--line);
+}
+
+.quick-card:hover {
+  background: var(--white);
+  box-shadow: inset 0 -3px var(--gold);
+}
+
+.quick-card .icon {
+  flex: none;
+  color: var(--navy);
+  font-size: 31px;
+  font-weight: 300;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.quick-card:hover .icon {
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.quick-card strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+.quick-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
 }
 
 /* =========================================================
-   ABOUT PAGE
+   9. SOLUTION CARDS
    ========================================================= */
 
-/* Page-specific About styles will be added here. */
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.solution-card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid #e4e7e9;
+  box-shadow: 0 7px 24px rgba(10, 30, 50, 0.05);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+
+.solution-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 145, 47, 0.5);
+  box-shadow: var(--shadow);
+}
+
+.card-image {
+  height: 155px;
+  background-position: center;
+  background-size: cover;
+  transition: background-size 250ms ease;
+}
+
+.protection-img {
+  background-image:
+    linear-gradient(135deg, rgba(6, 35, 63, 0.08), rgba(196, 145, 47, 0.2)),
+    url("https://images.unsplash.com/photo-1504150558240-0b4fd8946624?auto=format&fit=crop&w=900&q=80");
+}
+
+.investment-img {
+  background-image:
+    linear-gradient(135deg, rgba(6, 35, 63, 0.05), rgba(196, 145, 47, 0.15)),
+    url("https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=900&q=80");
+}
+
+.structured-img {
+  background-image:
+    linear-gradient(135deg, rgba(6, 35, 63, 0.1), rgba(196, 145, 47, 0.1)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80");
+}
+
+.retirement-img {
+  background-image:
+    linear-gradient(135deg, rgba(6, 35, 63, 0.04), rgba(196, 145, 47, 0.1)),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80");
+}
+
+.card-body {
+  padding: 18px 19px 20px;
+}
+
+.card-body h3 {
+  margin: 0 0 7px;
+  color: var(--navy);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+}
+
+.card-body p {
+  min-height: 38px;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.solution-card .card-body > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.solution-card .card-body > a span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 14px;
+  line-height: 1;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.solution-card .card-body > a:hover span {
+  background: var(--gold);
+  color: var(--white);
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   10. APPROACH SECTION
+   ========================================================= */
+
+.approach {
+  background: #e8eeea;
+  border-block: 1px solid #d7e0da;
+}
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 72px;
+}
+
+.approach-image {
+  position: relative;
+  min-height: 390px;
+}
+
+.approach-photo {
+  position: absolute;
+  inset: 0 50px 0 0;
+  background:
+    linear-gradient(145deg, rgba(5, 33, 55, 0.18), rgba(5, 33, 55, 0.04)),
+    url("https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=85")
+    center / cover;
+}
+
+.image-quote {
+  position: absolute;
+  top: 30px;
+  left: 26px;
+  color: var(--white);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.18;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.benefits div {
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.benefits span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 10px;
+  border: 1px solid #aebbc5;
+  border-radius: 50%;
+  font-size: 18px;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.benefits div:hover span {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.benefits strong {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* =========================================================
+   11. PROCESS SECTION
+   ========================================================= */
+
+.process {
+  background: var(--white);
+}
+
+.center-heading {
+  max-width: 620px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.center-heading h2 {
+  margin-bottom: 10px;
+}
+
+.center-heading > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.process-grid > div {
+  padding: 28px 24px;
+  border-right: 1px solid var(--line);
+  transition: background-color var(--transition);
+}
+
+.process-grid > div:first-child {
+  border-left: 1px solid var(--line);
+}
+
+.process-grid > div:hover {
+  background: #fbfaf6;
+}
+
+.process-grid b {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.process-grid h3 {
+  margin: 10px 0 6px;
+  color: var(--navy);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+}
+
+.process-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =========================================================
+   12. CTA SECTION AND HOMEPAGE FORM
+   ========================================================= */
+
+.cta-section {
+  position: relative;
+  overflow: hidden;
+  padding: 65px 0;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 27, 49, 0.98),
+      rgba(3, 27, 49, 0.93) 58%,
+      rgba(3, 27, 49, 0.7)
+    ),
+    url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=80")
+    center / cover;
+}
+
+.cta-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 65px;
+}
+
+.cta-section h2 {
+  margin-bottom: 12px;
+  color: var(--white);
+}
+
+.cta-section .eyebrow {
+  margin-bottom: 12px;
+}
+
+.cta-section > div > p:not(.eyebrow) {
+  max-width: 490px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 12px;
+}
+
+.contact-form > .form-row > label {
+  display: block;
+  min-width: 0;
+}
+
+.contact-form input[name="website"] {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contact-form input,
+.contact-form select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  outline: none;
+  background: var(--white);
+  color: var(--text);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(196, 145, 47, 0.2);
+}
+
+.contact-form .btn {
+  justify-self: start;
+}
+
+.form-message {
+  min-height: 18px;
+  margin: 0 !important;
+  color: #e8d39c !important;
+  font-size: 12px !important;
+}
+
+/* =========================================================
+   16. CONTACT PAGE
+   ========================================================= */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.contact-panel,
+.form-panel {
+  padding: 30px 28px;
+  border: 1px solid rgba(6, 35, 63, 0.08);
+  background: var(--white);
+  box-shadow: 0 12px 30px rgba(6, 35, 63, 0.02);
+}
+
+.detail-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.muted-copy {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.form-panel label {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.form-panel label span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-panel input,
+.form-panel select,
+.form-panel textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.form-panel textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-panel input:focus,
+.form-panel select:focus,
+.form-panel textarea:focus {
+  outline: none;
+  border-color: rgba(196, 145, 47, 0.8);
+  box-shadow: 0 0 0 3px rgba(196, 145, 47, 0.12);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px !important;
+  margin: 18px 0 22px !important;
+}
+
+.checkbox-row input {
+  width: auto;
+  margin-top: 3px;
+}
+
+.checkbox-row span {
+  margin: 0 !important;
+}
+
+.mini-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mini-steps > div {
+  padding: 24px 18px;
+  text-align: center;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.mini-steps > div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.mini-steps strong {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 12px;
+}
+
+.mini-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
