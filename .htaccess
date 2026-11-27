@@ -1,11 +1,76 @@
 Options -Indexes
 
-# This file deliberately does not force HTTPS until the production certificate and domain are confirmed.
+# ------------------------------------------------------------
+# HTTPS
+# ------------------------------------------------------------
+
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://sunglobal.africa%{REQUEST_URI} [R=301,L]
+
+# ------------------------------------------------------------
+# Clean URLs
+# ------------------------------------------------------------
+
+# Redirect direct .html requests to clean URLs
+RewriteCond %{THE_REQUEST} \s/+about\.html[\s?] [NC]
+RewriteRule ^about\.html$ /about/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+solutions\.html[\s?] [NC]
+RewriteRule ^solutions\.html$ /solutions/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+claims\.html[\s?] [NC]
+RewriteRule ^claims\.html$ /claims/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+how-it-works\.html[\s?] [NC]
+RewriteRule ^how-it-works\.html$ /how-it-works/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+contact\.html[\s?] [NC]
+RewriteRule ^contact\.html$ /contact/ [R=301,L]
+
+# Solution pages
+RewriteCond %{THE_REQUEST} \s/+solutions/protection\.html[\s?] [NC]
+RewriteRule ^solutions/protection\.html$ /solutions/protection/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+solutions/investments\.html[\s?] [NC]
+RewriteRule ^solutions/investments\.html$ /solutions/investments/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+solutions/structured-investments\.html[\s?] [NC]
+RewriteRule ^solutions/structured-investments\.html$ /solutions/structured-investments/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+solutions/retirement\.html[\s?] [NC]
+RewriteRule ^solutions/retirement\.html$ /solutions/retirement/ [R=301,L]
+
+# Internally map clean URLs to HTML files
+RewriteRule ^about/?$ about.html [L]
+RewriteRule ^solutions/?$ solutions.html [L]
+RewriteRule ^claims/?$ claims.html [L]
+RewriteRule ^how-it-works/?$ how-it-works.html [L]
+RewriteRule ^contact/?$ contact.html [L]
+
+RewriteRule ^solutions/protection/?$ solutions/protection.html [L]
+RewriteRule ^solutions/investments/?$ solutions/investments.html [L]
+RewriteRule ^solutions/structured-investments/?$ solutions/structured-investments.html [L]
+RewriteRule ^solutions/retirement/?$ solutions/retirement.html [L]
+
+# ------------------------------------------------------------
+# Error page
+# ------------------------------------------------------------
+
 ErrorDocument 404 /404.html
+
+# ------------------------------------------------------------
+# Compression
+# ------------------------------------------------------------
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>
+
+# ------------------------------------------------------------
+# Browser caching
+# ------------------------------------------------------------
 
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -17,6 +82,10 @@ ErrorDocument 404 /404.html
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType font/woff2 "access plus 30 days"
 </IfModule>
+
+# ------------------------------------------------------------
+# Security headers
+# ------------------------------------------------------------
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

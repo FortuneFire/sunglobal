@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/sun-global-advisory-services-logo.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/sun-global-advisory-services-logo.svg">
+  <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://www.sunglobal.africa/contact/">
   <meta name="robots" content="index,follow">
   <meta property="og:title" content="Contact Sun Global Advisory Services | Financial Advice">
@@ -24,24 +24,26 @@
   <meta name="twitter:image" content="https://www.sunglobal.africa/assets/sun-global-advisory-services-logo.svg">
 </head>
 <body>
-  <header class="site-header" id="top">
+  <header class="site-header contact-page" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="/" aria-label="Sun Global Advisory Services home">
-        <img class="brand-mark" src="assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
       </a>
 
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a data-page="/" href="/">Home</a>
         <a data-page="/about/" href="/about/">About</a>
-        <div class="nav-item nav-dropdown">
-          <a href="/solutions/" class="dropdown-toggle" data-page="/solutions/">Solutions <span>⌄</span></a>
-          <div class="dropdown-panel">
+                <div class="nav-item nav-dropdown">
+          <button type="button" class="dropdown-toggle" data-page="/solutions/" aria-expanded="false" aria-haspopup="true" aria-controls="solutions-menu">
+            Solutions
+            <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-panel" id="solutions-menu">
             <div class="dropdown-content">
-              <h3>Solutions</h3>
               <a href="/solutions/protection/" class="dropdown-link">
                 <strong>Protection</strong>
                 <small>Life, funeral, disability and personal insurance</small>
@@ -59,10 +61,12 @@
                 <small>Specialist investment structures</small>
               </a>
             </div>
+            <a href="/solutions/" class="dropdown-footer">View all solutions <span>→</span></a>
           </div>
         </div>
         <a data-page="/how-it-works/" href="/how-it-works/">How It Works</a>
         <a data-page="/contact/" class="active" href="/contact/">Contact</a>
+        <a class="btn btn-dark nav-cta-mobile" href="/contact/">Request a Consultation <span>→</span></a>
       </nav>
 
       <a class="btn btn-dark nav-cta" href="/contact/">Request a Consultation <span>→</span></a>
@@ -108,14 +112,18 @@
             </label>
             <label>
               <span>What can we help you with?</span>
-              <select name="interest" aria-label="What can we help you with?">
+              <select
+                name="interest"
+                aria-label="What can we help you with?"
+                required
+              >
                 <option value="">Select an option</option>
-                <option>Protection &amp; Insurance</option>
-                <option>Investments</option>
-                <option>Retirement Planning</option>
-                <option>Structured Investments</option>
-                <option>Portfolio Review</option>
-                <option>General Enquiry</option>
+                <option value="Protection &amp; Insurance">Protection &amp; Insurance</option>
+                <option value="Investments">Investments</option>
+                <option value="Retirement Planning">Retirement Planning</option>
+                <option value="Structured Investments">Structured Investments</option>
+                <option value="Portfolio Review">Portfolio Review</option>
+                <option value="General Enquiry">General Enquiry</option>
               </select>
             </label>
           </div>
@@ -163,7 +171,7 @@
   <footer class="footer">
     <div class="container footer-top">
       <a class="brand" href="/">
-        <img class="brand-mark" src="assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
       </a>
       <div class="footer-meta">
         <span>SUN GLOBAL ADVISORY SERVICES IS AN AUTHORISED FINANCIAL SERVICE PROVIDER | FSP - 51703</span>
@@ -184,6 +192,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>

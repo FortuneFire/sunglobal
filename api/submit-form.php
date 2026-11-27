@@ -16,11 +16,9 @@ if (!empty($config['hubspot_service_key'])) {
     $hubspotServiceKey = $config['hubspot_service_key'];
 }
 
-$hubspotInterestProperty = 'sunglobal_interest';
-
-$hubspotMessageProperty = 'sunglobal_enquiry';
-
-$hubspotConsentProperty = 'sunglobal_consent';
+$hubspotInterestProperty = 'sun_global_interest';
+$hubspotMessageProperty  = 'sun_global_enquiry';
+$hubspotConsentProperty  = 'sun_global_consent';
 
 /*
 |--------------------------------------------------------------------------
@@ -57,7 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 */
 
 if (!$hubspotServiceKey) {
-    error_log('Sun Global form error: HUBSPOT_SERVICE_KEY is not configured.');
+    error_log(
+        'Sun Global form error: HUBSPOT_SERVICE_KEY is not configured.'
+    );
 
     respond(
         500,
@@ -70,9 +70,6 @@ if (!$hubspotServiceKey) {
 |--------------------------------------------------------------------------
 | Honeypot spam protection
 |--------------------------------------------------------------------------
-|
-| This field should remain empty for normal users.
-|
 */
 
 $honeypot = trim($_POST['website'] ?? '');
@@ -201,6 +198,7 @@ curl_setopt_array($ch, [
 $response = curl_exec($ch);
 
 $curlError = curl_error($ch);
+
 $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 
 curl_close($ch);
@@ -212,8 +210,17 @@ curl_close($ch);
 */
 
 if ($response === false) {
-    error_log(
-        'Sun Global HubSpot connection error: ' . $curlError
+
+    $debugMessage =
+        '[' . date('Y-m-d H:i:s') . '] ' .
+        'HubSpot connection error' . PHP_EOL .
+        'cURL error: ' . $curlError . PHP_EOL .
+        str_repeat('-', 80) . PHP_EOL;
+
+    file_put_contents(
+        __DIR__ . '/hubspot-debug.log',
+        $debugMessage,
+        FILE_APPEND | LOCK_EX
     );
 
     respond(
@@ -225,19 +232,23 @@ if ($response === false) {
 
 /*
 |--------------------------------------------------------------------------
-| Decode HubSpot response
+| Handle HubSpot API errors
 |--------------------------------------------------------------------------
 */
 
-$responseData = json_decode($response, true);
-
 if ($httpCode < 200 || $httpCode >= 300) {
 
-    error_log(
-        'Sun Global HubSpot API error [' .
-        $httpCode .
-        ']: ' .
-        $response
+    $debugMessage =
+        '[' . date('Y-m-d H:i:s') . '] ' .
+        'HubSpot HTTP ' . $httpCode . PHP_EOL .
+        'Response: ' . $response . PHP_EOL .
+        'cURL error: ' . $curlError . PHP_EOL .
+        str_repeat('-', 80) . PHP_EOL;
+
+    file_put_contents(
+        __DIR__ . '/hubspot-debug.log',
+        $debugMessage,
+        FILE_APPEND | LOCK_EX
     );
 
     respond(

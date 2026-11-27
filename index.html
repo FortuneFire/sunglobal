@@ -4,24 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Get practical financial advice, investment planning and protection guidance from Sun Global Advisory Services, built around your goals and future.">
+  <meta name="robots" content="index,follow">
   <title>Financial Advice &amp; Investment Planning | Sun Global Advisory Services</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="assets/sun-global-advisory-services-logo.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/sun-global-advisory-services-logo.svg">
+  <link rel="stylesheet" href="/styles.css">
   <link rel="canonical" href="https://www.sunglobal.africa/">
-  <meta name="robots" content="index,follow">
+
   <meta property="og:title" content="Financial Advice &amp; Investment Planning | Sun Global Advisory Services">
   <meta property="og:description" content="Get practical financial advice, investment planning and protection guidance from Sun Global Advisory Services, built around your goals and future.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.sunglobal.africa/">
   <meta property="og:image" content="https://www.sunglobal.africa/assets/sun-global-advisory-services-logo.svg">
   <meta property="og:site_name" content="Sun Global Advisory Services">
+
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Financial Advice &amp; Investment Planning | Sun Global Advisory Services">
   <meta name="twitter:description" content="Get practical financial advice, investment planning and protection guidance from Sun Global Advisory Services, built around your goals and future.">
   <meta name="twitter:image" content="https://www.sunglobal.africa/assets/sun-global-advisory-services-logo.svg">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,7 +38,7 @@
         "url": "https://www.sunglobal.africa/",
         "logo": "https://www.sunglobal.africa/assets/sun-global-advisory-services-logo.svg",
         "identifier": "FSP 51703",
-        "areaServed": "South Africa"
+        "areaServed": {"@type": "Country", "name": "South Africa"}
       },
       {
         "@type": "WebSite",
@@ -46,56 +50,63 @@
   }
   </script>
 </head>
+
 <body>
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="/" aria-label="Sun Global Advisory Services home">
-        <img class="brand-mark" src="assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
       </a>
 
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="active" href="/">Home</a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a class="active" href="/" aria-current="page">Home</a>
         <a href="/about/">About</a>
+
         <div class="nav-item nav-dropdown">
-          <a href="/solutions/" class="dropdown-toggle" data-page="/solutions/">Solutions <span>⌄</span></a>
-          <div class="dropdown-panel">
+          <button type="button" class="dropdown-toggle" data-page="/solutions/" aria-expanded="false" aria-haspopup="true" aria-controls="solutions-menu">
+            Solutions <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-panel" id="solutions-menu">
             <div class="dropdown-content">
-              <h3>Solutions</h3>
               <a href="/solutions/protection/" class="dropdown-link">
-                <strong>Protection</strong>
-                <small>Life, funeral, disability and personal insurance</small>
+                <strong>Protection</strong><small>Life, funeral, disability and personal insurance</small>
               </a>
               <a href="/solutions/investments/" class="dropdown-link">
-                <strong>Investments</strong>
-                <small>Onshore, offshore and portfolio planning</small>
+                <strong>Investments</strong><small>Onshore, offshore and portfolio planning</small>
               </a>
               <a href="/solutions/retirement/" class="dropdown-link">
-                <strong>Retirement</strong>
-                <small>Retirement planning and income solutions</small>
+                <strong>Retirement</strong><small>Retirement planning and income solutions</small>
               </a>
               <a href="/solutions/structured-investments/" class="dropdown-link">
-                <strong>Structured Investments</strong>
-                <small>Specialist investment structures</small>
+                <strong>Structured Investments</strong><small>Specialist investment structures</small>
               </a>
             </div>
+            <a href="/solutions/" class="dropdown-footer">View all solutions <span aria-hidden="true">→</span></a>
           </div>
         </div>
+
         <a href="/how-it-works/">How It Works</a>
         <a href="/contact/">Contact</a>
       </nav>
 
-      <a class="btn btn-dark nav-cta" href="/contact/">Request a Consultation <span>→</span></a>
+      <a class="btn btn-dark nav-cta" href="/contact/">Request a Consultation <span aria-hidden="true">→</span></a>
     </div>
   </header>
+
+  <!-- Mobile-only CTA. Keep this on all pages except Contact. -->
+  <a class="btn btn-dark nav-cta-mobile" href="/contact/" aria-label="Request a consultation with Sun Global Advisory Services">
+    Request a Consultation <span aria-hidden="true">→</span>
+  </a>
 
   <main>
     <section class="hero">
       <div class="hero-image" aria-hidden="true"></div>
-      <div class="hero-overlay"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
       <div class="container hero-content">
         <div class="hero-copy-carousel" aria-live="polite">
           <article class="hero-slide is-active">
@@ -103,38 +114,46 @@
             <h1>Protect what matters.<br>Invest with purpose.<br>Plan for tomorrow.</h1>
             <p class="hero-copy">Sun Global Advisory Services helps you make informed financial decisions built around your life, your priorities and your future.</p>
           </article>
+
           <article class="hero-slide">
             <p class="eyebrow light"><span></span> YOUR GOALS. YOUR FINANCIAL PLAN.</p>
             <p class="hero-slide-heading">Your goals.<br>Your financial plan.</p>
             <p class="hero-copy">Whether you're building wealth, protecting your family or preparing for retirement, the right financial strategy starts with understanding where you are and where you want to go.<br><br>Get advice that considers the bigger picture.</p>
           </article>
+
           <article class="hero-slide">
             <p class="eyebrow light"><span></span> PLAN TODAY. PREPARE FOR TOMORROW.</p>
             <p class="hero-slide-heading">Plan today.<br>Prepare for tomorrow.</p>
             <p class="hero-copy">Life changes. Your financial needs can change with it.<br><br>From protection and investments to retirement planning, Sun Global helps you review your position, explore your options and plan with greater clarity.</p>
           </article>
         </div>
+
         <div class="hero-actions">
-          <a class="btn btn-gold" href="/contact/">Request a Consultation <span>→</span></a>
-          <a class="btn btn-light-outline" href="/solutions/">Speak to a Financial Consultant <span>→</span></a>
+          <a class="btn btn-gold" href="/contact/">Request a Consultation <span aria-hidden="true">→</span></a>
+          <a class="btn btn-light-outline" href="/solutions/">Speak to a Financial Consultant <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <div class="hero-tag">Your goals.<br><em>Our focus.</em><i></i></div>
+
+      <div class="hero-tag">Your goals.<br><em>Our focus.</em><i aria-hidden="true"></i></div>
     </section>
 
-    <section class="quick-links">
+    <section class="quick-links section-alt" aria-label="Explore our solutions">
       <div class="container quick-grid">
         <a href="/solutions/protection/" class="quick-card">
-          <span class="icon">♢</span><div><strong>Protection</strong><small>Safeguard what matters most.</small></div>
+          <span class="icon" aria-hidden="true">♢</span>
+          <div><strong>Protection</strong><small>Safeguard what matters most.</small></div>
         </a>
         <a href="/solutions/investments/" class="quick-card">
-          <span class="icon">▥</span><div><strong>Investments</strong><small>Build wealth for your future.</small></div>
+          <span class="icon" aria-hidden="true">▥</span>
+          <div><strong>Investments</strong><small>Build wealth for your future.</small></div>
         </a>
         <a href="/solutions/structured-investments/" class="quick-card">
-          <span class="icon">◎</span><div><strong>Structured Investments</strong><small>Access specialist opportunities.</small></div>
+          <span class="icon" aria-hidden="true">◎</span>
+          <div><strong>Structured Investments</strong><small>Access specialist opportunities.</small></div>
         </a>
         <a href="/solutions/retirement/" class="quick-card">
-          <span class="icon">♧</span><div><strong>Retirement Planning</strong><small>Create lasting financial security.</small></div>
+          <span class="icon" aria-hidden="true">♧</span>
+          <div><strong>Retirement Planning</strong><small>Create lasting financial security.</small></div>
         </a>
       </div>
     </section>
@@ -144,84 +163,77 @@
         <div class="intro-copy">
           <p class="eyebrow"><span></span> INTEGRATED FINANCIAL SOLUTIONS</p>
           <h2>Your financial life,<br><em>more connected.</em></h2>
-          <p>
-            We work with you to understand where you are, what matters most,
-            and how your protection, investments and long-term goals fit together.
-          </p>
-          <a class="text-btn" href="/about/">Learn more <span>→</span></a>
+          <p>We work with you to understand where you are, what matters most, and how your protection, investments and long-term goals fit together.</p>
+          <a class="text-btn" href="/about/">Learn more <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="solution-grid">
           <article class="solution-card" id="protection">
-            <div class="card-image protection-img"></div>
+            <div class="card-image protection-img" aria-hidden="true"></div>
             <div class="card-body">
               <h3>Protection</h3>
               <p>Life, funeral, disability, vehicle and personal protection solutions.</p>
-              <a href="/solutions/protection/">Explore <span>→</span></a>
+              <a href="/solutions/protection/">Explore <span aria-hidden="true">→</span></a>
             </div>
           </article>
-
           <article class="solution-card" id="investments">
-            <div class="card-image investment-img"></div>
+            <div class="card-image investment-img" aria-hidden="true"></div>
             <div class="card-body">
               <h3>Investments</h3>
               <p>Onshore, offshore, retirement and portfolio solutions.</p>
-              <a href="/solutions/investments/">Explore <span>→</span></a>
+              <a href="/solutions/investments/">Explore <span aria-hidden="true">→</span></a>
             </div>
           </article>
-
           <article class="solution-card" id="structured">
-            <div class="card-image structured-img"></div>
+            <div class="card-image structured-img" aria-hidden="true"></div>
             <div class="card-body">
               <h3>Structured Investments</h3>
               <p>Index-linked, geared-growth, capital-protection and specialist solutions.</p>
-              <a href="/solutions/structured-investments/">Explore <span>→</span></a>
+              <a href="/solutions/structured-investments/">Explore <span aria-hidden="true">→</span></a>
             </div>
           </article>
-
           <article class="solution-card" id="retirement">
-            <div class="card-image retirement-img"></div>
+            <div class="card-image retirement-img" aria-hidden="true"></div>
             <div class="card-body">
               <h3>Retirement Planning</h3>
               <p>Plan for a sustainable income and the life you want after work.</p>
-              <a href="/solutions/retirement/">Explore <span>→</span></a>
+              <a href="/solutions/retirement/">Explore <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section approach" id="about">
+    <section class="section approach section-alt" id="about">
       <div class="container approach-grid">
         <div class="approach-image">
-          <div class="approach-photo"></div>
-          <div class="image-quote">It’s not just about<br>products. It’s about<br><em>you.</em><i></i></div>
+          <div class="approach-photo" aria-hidden="true"></div>
+          <div class="image-quote">It’s not just about<br>products. It’s about<br><em>you.</em><i aria-hidden="true"></i></div>
         </div>
+
         <div class="approach-copy" id="approach">
           <p class="eyebrow"><span></span> WHY CHOOSE SUN GLOBAL</p>
           <h2>A financial relationship,<br><em>not a once-off transaction.</em></h2>
-          <p>
-            We're here for the long term. Our relationship doesn't end when a policy
-            or investment is implemented. We continue to support you with ongoing
-            advice, servicing and reviews.
-          </p>
+          <p>We're here for the long term. Our relationship doesn't end when a policy or investment is implemented. We continue to support you with ongoing advice, servicing and reviews.</p>
+
           <div class="benefits">
-            <div><span>♙</span><strong>Personalised<br>advice</strong></div>
-            <div><span>♢</span><strong>Access to multiple<br>providers</strong></div>
-            <div><span>▥</span><strong>Holistic<br>planning</strong></div>
-            <div><span>♧</span><strong>Ongoing<br>support</strong></div>
+            <div><span aria-hidden="true">♙</span><strong>Personalised<br>advice</strong></div>
+            <div><span aria-hidden="true">♢</span><strong>Access to multiple<br>providers</strong></div>
+            <div><span aria-hidden="true">▥</span><strong>Holistic<br>planning</strong></div>
+            <div><span aria-hidden="true">♧</span><strong>Ongoing<br>support</strong></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section process">
+    <section class="section process section-cream" id="how-it-works">
       <div class="container">
         <div class="center-heading">
           <p class="eyebrow"><span></span> HOW WE WORK</p>
           <h2>Start with a conversation.</h2>
           <p>Good financial advice starts with understanding your situation.</p>
         </div>
+
         <div class="process-grid">
           <div><b>01</b><h3>Understand</h3><p>We learn about your circumstances, priorities and goals.</p></div>
           <div><b>02</b><h3>Review</h3><p>We look at your existing protection, investments and financial position.</p></div>
@@ -232,7 +244,7 @@
     </section>
 
     <section class="cta-section" id="contact">
-      <div class="cta-bg"></div>
+      <div class="cta-bg" aria-hidden="true"></div>
       <div class="container cta-grid">
         <div>
           <p class="eyebrow light"><span></span> LET'S GET STARTED</p>
@@ -240,7 +252,7 @@
           <p>Tell us a little about what you're looking for and a Sun Global financial consultant can get in touch to understand your needs.</p>
         </div>
         <div class="cta-action">
-          <a class="btn btn-gold" href="/contact/">Go to Contact Page <span>→</span></a>
+          <a class="btn btn-gold" href="/contact/">Go to Contact Page <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -248,8 +260,8 @@
 
   <footer class="footer">
     <div class="container footer-top">
-      <a class="brand" href="/">
-        <img class="brand-mark" src="assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+      <a class="brand" href="/" aria-label="Sun Global Advisory Services home">
+        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
       </a>
       <div class="footer-meta">
         <span>SUN GLOBAL ADVISORY SERVICES IS AN AUTHORISED FINANCIAL SERVICE PROVIDER | FSP - 51703</span>
@@ -263,11 +275,12 @@
     <div class="footer-bottom">
       <div class="container">
         <span>© <span id="year"></span> Sun Global Advisory Services. All rights reserved.</span>
-        <span><a href="#">Privacy Policy</a> &nbsp; | &nbsp; <a href="#">Terms & Conditions</a></span>
+        <span><a href="#">Privacy Policy</a>&nbsp; | &nbsp;<a href="#">Terms &amp; Conditions</a></span>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=carousel-1"></script>
+  <!-- Load the site script once. Do not add this again in a template or page builder. -->
+  <script src="/script.js?v=carousel-1"></script>
 </body>
 </html>

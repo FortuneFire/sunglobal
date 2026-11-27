@@ -5,24 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Page Not Found | Sun Global Advisory Services</title>
-  <link rel="icon" type="image/svg+xml" href="assets/sun-global-advisory-services-logo.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/sun-global-advisory-services-logo.svg">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="/" aria-label="Sun Global Advisory Services home">
-        <img class="brand-mark" src="assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
       </a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/about/">About</a>
-        <a href="/solutions/">Solutions</a>
+        <div class="nav-item nav-dropdown">
+          <button type="button" class="dropdown-toggle" data-page="/solutions/" aria-expanded="false" aria-haspopup="true" aria-controls="solutions-menu">
+            Solutions
+            <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-panel" id="solutions-menu">
+            <div class="dropdown-content">
+              <a href="/solutions/protection/" class="dropdown-link">
+                <strong>Protection</strong>
+                <small>Life, funeral, disability and personal insurance</small>
+              </a>
+              <a href="/solutions/investments/" class="dropdown-link">
+                <strong>Investments</strong>
+                <small>Onshore, offshore and portfolio planning</small>
+              </a>
+              <a href="/solutions/retirement/" class="dropdown-link">
+                <strong>Retirement</strong>
+                <small>Retirement planning and income solutions</small>
+              </a>
+              <a href="/solutions/structured-investments/" class="dropdown-link">
+                <strong>Structured Investments</strong>
+                <small>Specialist investment structures</small>
+              </a>
+            </div>
+            <a href="/solutions/" class="dropdown-footer">View all solutions <span>→</span></a>
+          </div>
+        </div>
         <a href="/how-it-works/">How It Works</a>
         <a href="/contact/">Contact</a>
+        <a class="btn btn-dark nav-cta-mobile" href="/contact/">Request a Consultation <span>→</span></a>
       </nav>
       <a class="btn btn-dark nav-cta" href="/contact/">Contact Us <span>-></span></a>
     </div>
@@ -45,14 +72,40 @@
   <footer class="footer">
     <div class="container footer-top">
       <a class="brand" href="/">
-        <img class="brand-mark" src="assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
       </a>
       <div class="footer-meta">
         <span>SUN GLOBAL ADVISORY SERVICES IS AN AUTHORISED FINANCIAL SERVICE PROVIDER | FSP - 51703</span>
       </div>
       <div class="footer-links">
         <a href="/about/">About</a>
-        <a href="/solutions/">Solutions</a>
+        <div class="nav-item nav-dropdown">
+          <button type="button" class="dropdown-toggle" data-page="/solutions/" aria-expanded="false" aria-haspopup="true" aria-controls="solutions-menu">
+            Solutions
+            <span class="nav-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-panel" id="solutions-menu">
+            <div class="dropdown-content">
+              <a href="/solutions/protection/" class="dropdown-link">
+                <strong>Protection</strong>
+                <small>Life, funeral, disability and personal insurance</small>
+              </a>
+              <a href="/solutions/investments/" class="dropdown-link">
+                <strong>Investments</strong>
+                <small>Onshore, offshore and portfolio planning</small>
+              </a>
+              <a href="/solutions/retirement/" class="dropdown-link">
+                <strong>Retirement</strong>
+                <small>Retirement planning and income solutions</small>
+              </a>
+              <a href="/solutions/structured-investments/" class="dropdown-link">
+                <strong>Structured Investments</strong>
+                <small>Specialist investment structures</small>
+              </a>
+            </div>
+            <a href="/solutions/" class="dropdown-footer">View all solutions <span>→</span></a>
+          </div>
+        </div>
         <a href="/how-it-works/">How It Works</a>
         <a href="/contact/">Contact</a>
       </div>
@@ -64,6 +117,6 @@
       </div>
     </div>
   </footer>
-  <script src="script.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>
