@@ -1,4 +1,4 @@
-Options -Indexes
+﻿Options -Indexes
 
 # ------------------------------------------------------------
 # HTTPS
@@ -29,6 +29,12 @@ RewriteRule ^how-it-works\.html$ /how-it-works/ [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+contact\.html[\s?] [NC]
 RewriteRule ^contact\.html$ /contact/ [R=301,L]
 
+RewriteCond %{THE_REQUEST} \s/+privacy\.html[\s?] [NC]
+RewriteRule ^privacy\.html$ /privacy/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+terms\.html[\s?] [NC]
+RewriteRule ^terms\.html$ /terms/ [R=301,L]
+
 # Solution pages
 RewriteCond %{THE_REQUEST} \s/+solutions/protection\.html[\s?] [NC]
 RewriteRule ^solutions/protection\.html$ /solutions/protection/ [R=301,L]
@@ -48,6 +54,8 @@ RewriteRule ^solutions/?$ solutions.html [L]
 RewriteRule ^claims/?$ claims.html [L]
 RewriteRule ^how-it-works/?$ how-it-works.html [L]
 RewriteRule ^contact/?$ contact.html [L]
+RewriteRule ^privacy/?$ privacy.html [L]
+RewriteRule ^terms/?$ terms.html [L]
 
 RewriteRule ^solutions/protection/?$ solutions/protection.html [L]
 RewriteRule ^solutions/investments/?$ solutions/investments.html [L]
