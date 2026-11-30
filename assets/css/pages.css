@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    SUN GLOBAL ADVISORY SERVICES - PAGE-SPECIFIC STYLES
    Homepage sections, solutions cards, approach, process,
    CTA and contact page styles.
@@ -1174,3 +1174,315 @@
 .solution-card:active {
   transform: translateY(-1px);
 }
+
+.contact-layout {
+  align-items: stretch;
+  gap: 32px;
+}
+
+.contact-panel,
+.form-panel {
+  position: relative;
+  padding: 44px 40px;
+  background: var(--white);
+  border: 1px solid rgba(6, 35, 63, 0.09);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(6, 35, 63, 0.04),
+    0 14px 36px rgba(6, 35, 63, 0.07);
+}
+
+.contact-panel::before,
+.form-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 56px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--gold);
+}
+
+.contact-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-panel h2 {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.2;
+}
+
+.detail-list {
+  gap: 0;
+  margin: 28px 0 24px;
+}
+
+.detail-list li {
+  display: block;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.detail-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-list strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.detail-list a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.detail-list a:hover {
+  color: var(--gold);
+}
+
+.muted-copy {
+  margin: 0 0 28px;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.trust-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: auto;
+  padding: 18px 20px;
+  background: #f6f8fa;
+  border: 1px solid rgba(6, 35, 63, 0.08);
+  border-radius: 12px;
+}
+
+.trust-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold);
+}
+
+.trust-note p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.trust-note strong {
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.form-heading {
+  margin-bottom: 30px;
+}
+
+.form-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.2;
+}
+
+.form-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.form-panel label span {
+  margin-bottom: 8px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.form-panel label:not(.checkbox-row):has(:required) > span::after {
+  content: " *";
+  color: #9a6b12;
+}
+
+.form-panel input:not([type="checkbox"]),
+.form-panel select,
+.form-panel textarea {
+  border: 1px solid #cfd6de;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.form-panel input:not([type="checkbox"]),
+.form-panel select {
+  height: 52px;
+}
+
+.form-panel textarea {
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+.form-panel input:not([type="checkbox"]):hover,
+.form-panel select:hover,
+.form-panel textarea:hover {
+  border-color: #aeb8c4;
+}
+
+.form-panel input:not([type="checkbox"]):focus,
+.form-panel select:focus,
+.form-panel textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(6, 35, 63, 0.12);
+}
+
+.form-panel input::placeholder,
+.form-panel textarea::placeholder {
+  color: #8a95a3;
+}
+
+.form-panel .checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px !important;
+  margin: 8px 0 28px !important;
+  padding: 16px 18px;
+  background: #f6f8fa;
+  border: 1px solid rgba(6, 35, 63, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.form-panel .checkbox-row input[type="checkbox"] {
+  flex: none;
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+.form-panel .checkbox-row span {
+  margin: 0 !important;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.form-panel .checkbox-row span a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-panel .checkbox-row span a:hover {
+  color: var(--gold);
+}
+
+.form-panel .btn {
+  min-height: 54px;
+  padding-inline: 30px;
+}
+
+.form-panel .form-message {
+  min-height: 20px;
+  margin-top: 4px !important;
+  color: var(--muted) !important;
+  font-size: 14px !important;
+  line-height: 1.5;
+}
+
+.form-panel .form-message.success {
+  color: #1d6b43 !important;
+}
+
+.form-panel .form-message.error {
+  color: #a4262c !important;
+}
+
+.form-assurance {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.steps-heading {
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.steps-heading .eyebrow {
+  display: flex;
+  justify-content: center;
+}
+
+.steps-heading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.2;
+}
+
+.mini-steps > div {
+  padding: 30px 22px;
+  background: var(--white);
+  border: 1px solid rgba(6, 35, 63, 0.08);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(6, 35, 63, 0.04),
+    0 10px 28px rgba(6, 35, 63, 0.06);
+}
+
+.mini-steps strong {
+  background: var(--navy);
+  color: var(--gold-light, var(--gold));
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.mini-steps p {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .contact-panel,
+  .form-panel {
+    padding: 36px 24px 28px;
+  }
+
+  .contact-panel::before,
+  .form-panel::before {
+    left: 24px;
+  }
+
+  .form-panel .checkbox-row {
+    padding: 14px 16px;
+  }
+
+  .form-panel .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
