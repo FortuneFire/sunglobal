@@ -1,123 +1,584 @@
-﻿<!doctype html>
+﻿
+<!doctype html>
 <html lang="en-ZA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+
   <title>Page Not Found | Sun Global Advisory Services</title>
+
+  <meta name="description" content="The page you're looking for could not be found. Find your way back to Sun Global Advisory Services.">
+
   <link rel="icon" type="image/svg+xml" href="/assets/sun-global-advisory-services-logo.svg">
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/assets/css/mobile.css">
+
+  <style>
+    /* =========================
+       404 PAGE
+    ========================= */
+
+    .error-page {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy);
+      color: #fff;
+      padding: 90px 0;
+    }
+
+    .error-page::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      top: 50%;
+      right: -160px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .error-page::after {
+      content: "";
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 50%;
+      top: 50%;
+      right: -90px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .error-container {
+      width: min(100% - 40px, 1120px);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .error-content {
+      max-width: 650px;
+    }
+
+    .error-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #D4B56F;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .error-eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: #D4B56F;
+    }
+
+    .error-code {
+      color: #D4B56F;
+      font-size: clamp(90px, 15vw, 160px);
+      font-weight: 700;
+      line-height: .85;
+      letter-spacing: -8px;
+      margin: 0 0 28px;
+    }
+
+    .error-content h1 {
+      color: #fff;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.15;
+      max-width: 570px;
+      margin: 0 0 20px;
+    }
+
+    .error-description {
+      color: rgba(255,255,255,.72);
+      font-size: 16px;
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 0 32px;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .error-actions .btn {
+      text-decoration: none;
+    }
+
+    .error-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      color: rgba(255,255,255,.55);
+      font-size: 13px;
+    }
+
+    .error-links a {
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .error-links a:hover {
+      color: #D4B56F;
+    }
+
+    /* Compass illustration */
+
+    .error-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .error-compass {
+      width: min(100%, 280px);
+      aspect-ratio: 1;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .error-compass svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .compass-label {
+      fill: rgba(255,255,255,.7);
+      font-size: 7px;
+      font-weight: 600;
+      font-family: inherit;
+      letter-spacing: 1px;
+    }
+
+    .compass-needle {
+      transform-box: view-box;
+      transform-origin: 60px 60px;
+      animation: compass-search 4.5s ease-in-out infinite;
+    }
+
+    .compass-orbit {
+      transform-box: view-box;
+      transform-origin: 60px 60px;
+      animation: compass-orbit 30s linear infinite;
+    }
+
+    @keyframes compass-search {
+      0%, 12% {
+        transform: rotate(-18deg);
+      }
+
+      42% {
+        transform: rotate(16deg);
+      }
+
+      65% {
+        transform: rotate(-9deg);
+      }
+
+      82%, 100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    @keyframes compass-orbit {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .compass-caption {
+      position: absolute;
+      bottom: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      text-align: center;
+      color: rgba(255,255,255,.55);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+
+    .error-footer .footer-meta {
+      max-width: 450px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .error-page {
+        min-height: auto;
+        padding: 80px 0 100px;
+      }
+
+      .error-container {
+        grid-template-columns: 1fr 220px;
+        gap: 25px;
+      }
+
+      .error-compass {
+        width: 210px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .error-page {
+        padding: 65px 0 80px;
+      }
+
+      .error-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .error-content {
+        text-align: center;
+        margin: 0 auto;
+      }
+
+      .error-eyebrow {
+        justify-content: center;
+      }
+
+      .error-code {
+        font-size: 112px;
+        letter-spacing: -5px;
+        margin-bottom: 22px;
+      }
+
+      .error-content h1 {
+        font-size: 34px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .error-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 15px;
+      }
+
+      .error-actions {
+        justify-content: center;
+      }
+
+      .error-links {
+        justify-content: center;
+      }
+
+      .error-visual {
+        grid-row: 1;
+      }
+
+      .error-compass {
+        width: 170px;
+      }
+
+      .compass-caption {
+        bottom: -20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .compass-needle,
+      .compass-orbit {
+        animation: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <!-- Header -->
   <header class="site-header" id="top">
     <div class="container nav-wrap">
+
       <a class="brand" href="/" aria-label="Sun Global Advisory Services home">
-        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+        <img
+          class="brand-mark"
+          src="/assets/sun-global-advisory-services-logo.svg"
+          alt="Sun Global Advisory Services">
       </a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="main-nav">
+        <span></span>
+        <span></span>
+        <span></span>
       </button>
+
       <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+
         <a href="/">Home</a>
         <a href="/about/">About</a>
+
         <div class="nav-item nav-dropdown">
-          <button type="button" class="dropdown-toggle" data-page="/solutions/" aria-expanded="false" aria-haspopup="true" aria-controls="solutions-menu">
+          <button
+            type="button"
+            class="dropdown-toggle"
+            data-page="/solutions/"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="solutions-menu">
             Solutions
             <span class="nav-chevron" aria-hidden="true"></span>
           </button>
+
           <div class="dropdown-panel" id="solutions-menu">
             <div class="dropdown-content">
+
               <a href="/solutions/protection/" class="dropdown-link">
                 <strong>Protection</strong>
                 <small>Life, funeral, disability and personal insurance</small>
               </a>
+
               <a href="/solutions/investments/" class="dropdown-link">
                 <strong>Investments</strong>
                 <small>Onshore, offshore and portfolio planning</small>
               </a>
+
               <a href="/solutions/retirement/" class="dropdown-link">
                 <strong>Retirement</strong>
                 <small>Retirement planning and income solutions</small>
               </a>
+
               <a href="/solutions/structured-investments/" class="dropdown-link">
                 <strong>Structured Investments</strong>
                 <small>Specialist investment structures</small>
               </a>
+
             </div>
-            <a href="/solutions/" class="dropdown-footer">View all solutions <span>→</span></a>
+
+            <a href="/solutions/" class="dropdown-footer">
+              View all solutions <span>→</span>
+            </a>
           </div>
         </div>
+
         <a href="/how-it-works/">How It Works</a>
         <a href="/contact/">Contact</a>
-        <a class="btn btn-dark nav-cta-mobile" href="/contact/">Request a Consultation <span>→</span></a>
+
+        <a class="btn btn-dark nav-cta-mobile" href="/contact/">
+          Request a Consultation <span>→</span>
+        </a>
+
       </nav>
-      <a class="btn btn-dark nav-cta" href="/contact/">Contact Us <span>-></span></a>
+
+      <a class="btn btn-dark nav-cta" href="/contact/">
+        Contact Us <span>→</span>
+      </a>
+
     </div>
   </header>
 
+  <!-- 404 Main Content -->
   <main>
-    <section class="page-hero subtle-hero hero-contact">
-      <div class="container narrow">
-        <p class="eyebrow"><span></span> PAGE NOT FOUND</p>
-        <h1>We could not find that page.</h1>
-        <p class="lead">The link may be outdated or the page may have moved. Return home or explore our financial solutions.</p>
-        <div class="page-actions">
-          <a class="btn btn-gold" href="/">Back to Home <span>-></span></a>
-          <a class="btn btn-light-outline dark" href="/solutions/">Explore Solutions <span>-></span></a>
+
+    <section class="error-page">
+      <div class="error-container">
+
+        <div class="error-content">
+
+          <p class="error-eyebrow">Oops. Wrong turn.</p>
+
+          <p class="error-code" aria-label="Error 404">404</p>
+
+          <h1>Looks like you've taken a detour.</h1>
+
+          <p class="error-description">
+            The page you're looking for isn't where we expected it to be.
+            But finding your way forward is easy. Let us point you in
+            the right direction.
+          </p>
+
+          <div class="error-actions">
+            <a class="btn btn-gold" href="/">
+              Back to Home <span>→</span>
+            </a>
+
+            <a class="btn btn-light-outline" href="/solutions/">
+              Explore Solutions <span>→</span>
+            </a>
+          </div>
+
+          <div class="error-links">
+            <span>Looking for something specific?</span>
+            <a href="/about/">About Us</a>
+            <a href="/how-it-works/">How It Works</a>
+            <a href="/contact/">Contact</a>
+          </div>
+
         </div>
+
+        <!-- Animated Compass -->
+        <div class="error-visual">
+
+          <div class="error-compass">
+
+            <svg viewBox="0 0 120 120" role="presentation">
+
+              <defs>
+                <linearGradient id="compassGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E7CE91"/>
+                  <stop offset="100%" stop-color="#B58C42"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Outer rings -->
+              <circle
+                cx="60" cy="60" r="55"
+                fill="none"
+                stroke="rgba(255,255,255,.18)"
+                stroke-width=".7"/>
+
+              <circle
+                cx="60" cy="60" r="46"
+                fill="none"
+                stroke="rgba(255,255,255,.12)"
+                stroke-width=".7"/>
+
+              <!-- Rotating orbital markings -->
+              <g class="compass-orbit">
+                <path
+                  d="M60 5 V12 M60 108 V115
+                     M5 60 H12 M108 60 H115"
+                  stroke="#D4B56F"
+                  stroke-width="1.5"
+                  stroke-linecap="round"/>
+
+                <path
+                  d="M21 21 L26 26
+                     M94 94 L99 99
+                     M21 99 L26 94
+                     M94 26 L99 21"
+                  stroke="rgba(255,255,255,.5)"
+                  stroke-width="1"/>
+              </g>
+
+              <!-- Direction labels -->
+              <text x="60" y="25" text-anchor="middle" class="compass-label">N</text>
+              <text x="60" y="103" text-anchor="middle" class="compass-label">S</text>
+              <text x="96" y="63" text-anchor="middle" class="compass-label">E</text>
+              <text x="24" y="63" text-anchor="middle" class="compass-label">W</text>
+
+              <!-- Compass needle -->
+              <g class="compass-needle">
+
+                <path
+                  d="M60 31 L68 60 L60 54 L52 60 Z"
+                  fill="url(#compassGold)"/>
+
+                <path
+                  d="M60 89 L52 60 L60 66 L68 60 Z"
+                  fill="rgba(255,255,255,.65)"/>
+
+              </g>
+
+              <!-- Centre -->
+              <circle
+                cx="60" cy="60" r="5"
+                fill="#10283B"
+                stroke="#D4B56F"
+                stroke-width="2"/>
+
+              <circle
+                cx="60" cy="60" r="1.8"
+                fill="#D4B56F"/>
+
+            </svg>
+
+            <span class="compass-caption">Find your direction</span>
+
+          </div>
+
+        </div>
+
       </div>
     </section>
+
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
+
     <div class="container footer-top">
-      <a class="brand" href="/">
-        <img class="brand-mark" src="/assets/sun-global-advisory-services-logo.svg" alt="Sun Global Advisory Services">
+
+      <a class="brand" href="/" aria-label="Sun Global Advisory Services home">
+        <img
+          class="brand-mark"
+          src="/assets/sun-global-advisory-services-logo.svg"
+          alt="Sun Global Advisory Services">
       </a>
+
       <div class="footer-meta">
-        <span>SUN GLOBAL ADVISORY SERVICES IS AN AUTHORISED FINANCIAL SERVICE PROVIDER | FSP - 51703</span>
+        <span>
+          SUN GLOBAL ADVISORY SERVICES IS AN AUTHORISED FINANCIAL
+          SERVICE PROVIDER | FSP - 51703
+        </span>
       </div>
+
       <div class="footer-links">
+
         <a href="/about/">About</a>
-        <div class="nav-item nav-dropdown">
-          <button type="button" class="dropdown-toggle" data-page="/solutions/" aria-expanded="false" aria-haspopup="true" aria-controls="solutions-menu">
-            Solutions
-            <span class="nav-chevron" aria-hidden="true"></span>
-          </button>
-          <div class="dropdown-panel" id="solutions-menu">
-            <div class="dropdown-content">
-              <a href="/solutions/protection/" class="dropdown-link">
-                <strong>Protection</strong>
-                <small>Life, funeral, disability and personal insurance</small>
-              </a>
-              <a href="/solutions/investments/" class="dropdown-link">
-                <strong>Investments</strong>
-                <small>Onshore, offshore and portfolio planning</small>
-              </a>
-              <a href="/solutions/retirement/" class="dropdown-link">
-                <strong>Retirement</strong>
-                <small>Retirement planning and income solutions</small>
-              </a>
-              <a href="/solutions/structured-investments/" class="dropdown-link">
-                <strong>Structured Investments</strong>
-                <small>Specialist investment structures</small>
-              </a>
-            </div>
-            <a href="/solutions/" class="dropdown-footer">View all solutions <span>→</span></a>
-          </div>
-        </div>
+        <a href="/solutions/">Solutions</a>
         <a href="/how-it-works/">How It Works</a>
         <a href="/contact/">Contact</a>
+
       </div>
+
     </div>
+
     <div class="footer-bottom">
       <div class="container">
-        <span>© <span id="year"></span> Sun Global Advisory Services</span>
-        <span><a href="/">Return home</a></span>
+
+        <span>
+          © <span id="year"></span> Sun Global Advisory Services
+        </span>
+
+        <span>
+          <a href="/">Return home</a>
+        </span>
+
       </div>
     </div>
+
   </footer>
+
   <script src="/script.js"></script>
+
 </body>
 </html>
