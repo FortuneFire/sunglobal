@@ -75,6 +75,16 @@
     </div>
   </header>
 
+  <!--
+  Replace everything from <main> to </footer> in your contact page with this.
+  Your <head>, header and navigation stay exactly as they are.
+-->
+
+  <!--
+  Replace everything from <main> to </footer> in your contact page with this.
+  Your <head>, header and navigation stay exactly as they are.
+-->
+
   <main>
     <section class="page-hero subtle-hero hero-contact">
       <div class="container narrow">
@@ -86,39 +96,50 @@
 
     <section class="section">
       <div class="container contact-layout">
+
         <div class="contact-panel">
           <p class="eyebrow"><span></span> CONTACT DETAILS</p>
           <h2>Sun Global Advisory Services (Pty) Ltd</h2>
           <ul class="detail-list">
-            <li><strong>FSP:</strong> 51703</li>
-            <li><strong>Location:</strong> Pretoria, Gauteng, South Africa</li>
+            <li><strong>FSP number</strong>51703</li>
+            <li><strong>Location</strong>Pretoria, Gauteng, South Africa</li>
+            <!-- Add these if the client wants them shown:
+            <li><strong>Email</strong> <a href="mailto:EMAIL_HERE">EMAIL_HERE</a></li>
+            <li><strong>Phone</strong> <a href="tel:+27PHONE_HERE">PHONE_HERE</a></li>
+            <li><strong>Office hours</strong> HOURS_HERE</li>
+            -->
           </ul>
           <p class="muted-copy">If you would prefer to speak with a financial consultant about protection, investments, retirement or a broader financial plan, connect with us using the form and we will get in touch.</p>
+          <div class="trust-note">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <p>Sun Global Advisory Services is an authorised financial service provider. <strong>FSP 51703</strong></p>
+          </div>
         </div>
 
         <form class="contact-form form-panel" id="consultationForm">
-          <div class="form-row">
-            <label>
-              <span>Full Name</span>
-              <input required name="name" type="text" aria-label="Full name">
-            </label>
-            <label>
-              <span>Email Address</span>
-              <input required name="email" type="email" aria-label="Email address">
-            </label>
+          <div class="form-heading">
+            <h2>Request a consultation</h2>
+            <p>Tell us a little about what you need and a financial consultant will be in touch.</p>
           </div>
           <div class="form-row">
             <label>
+              <span>Full Name</span>
+              <input required name="name" type="text" autocomplete="name" maxlength="120">
+            </label>
+            <label>
+              <span>Email Address</span>
+              <input required name="email" type="email" autocomplete="email" maxlength="254">
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
               <span>Phone Number</span>
-              <input required name="phone" type="tel" aria-label="Phone number">
+              <input required name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20">
             </label>
             <label>
               <span>What can we help you with?</span>
-              <select
-                name="interest"
-                aria-label="What can we help you with?"
-                required
-              >
+              <select name="interest" required>
                 <option value="">Select an option</option>
                 <option value="Protection &amp; Insurance">Protection &amp; Insurance</option>
                 <option value="Investments">Investments</option>
@@ -129,29 +150,37 @@
               </select>
             </label>
           </div>
+
           <label>
             <span>Message</span>
-            <textarea name="message" rows="5" aria-label="Message"></textarea>
+            <textarea name="message" rows="5" maxlength="2000" placeholder="Tell us a little about what you would like help with."></textarea>
           </label>
+
           <label class="checkbox-row">
-  <input
-    type="checkbox"
-    name="consent"
-    value="yes"
-    required
-  >
-  <span>I agree to be contacted regarding my enquiry.</span>
-</label>
-          
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>I agree to be contacted regarding my enquiry. <a href="/privacy/">Privacy Policy</a></span>
+          </label>
+
+          <!-- Spam trap: hidden from people, leave as it is -->
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <button class="btn btn-gold" type="submit">Request a Consultation <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
-          <p class="form-message" role="status"></p>
+
+          <p class="form-message" role="status" aria-live="polite"></p>
+
+          <p class="form-assurance">We use your details to respond to your enquiry.</p>
         </form>
+
       </div>
     </section>
 
     <section class="section soft-section">
       <div class="container narrow">
+        <div class="steps-heading">
+          <p class="eyebrow"><span></span> WHAT HAPPENS NEXT</p>
+          <h2>What to expect after you get in touch</h2>
+        </div>
+
         <div class="mini-steps">
           <div>
             <strong>01</strong>
@@ -183,13 +212,13 @@
         <a href="/solutions/">Solutions</a>
         <a href="/how-it-works/">How It Works</a>
         <a href="/contact/">Contact</a>
-        <a href="/claims/">Claims & Support</a>
+        <a href="/claims/">Claims &amp; Support</a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container">
-        <span>Ã‚&copy; <span id="year"></span> Sun Global Advisory Services. All rights reserved.</span>
-        <span><a href="/privacy/">Privacy Policy</a> &nbsp; | &nbsp; <a href="#">Terms & Conditions</a></span>
+        <span>&copy; <span id="year"></span> Sun Global Advisory Services. All rights reserved.</span>
+        <span><a href="/privacy/">Privacy Policy</a> &nbsp; | &nbsp; <a href="/terms/">Terms &amp; Conditions</a></span>
       </div>
     </div>
   </footer>

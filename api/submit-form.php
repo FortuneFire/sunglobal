@@ -21,6 +21,12 @@ $hubspotMessageProperty  = 'sun_global_enquiry';
 $hubspotConsentProperty  = 'sun_global_consent';
 
 /*
+| CHANGE 1: the debug log now lives OUTSIDE the public web folder.
+| Create this folder once on the server: /home/sunglacw/logs
+*/
+$debugLogFile = '/home/sunglacw/logs/hubspot-debug.log';
+
+/*
 |--------------------------------------------------------------------------
 | Helper: JSON response
 |--------------------------------------------------------------------------
@@ -36,6 +42,31 @@ function respond(int $statusCode, bool $success, string $message): void
     ]);
 
     exit;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Helper: read a posted value safely
+|--------------------------------------------------------------------------
+| CHANGE 2: if a bot posts an array (for example name[]=x), the old
+| trim($_POST['name']) crashed with a PHP error and returned an HTML page
+| instead of JSON. This returns '' for anything that is not plain text,
+| and caps the length.
+*/
+
+function post_text(string $key, int $maxLength): string
+{
+    $value = $_POST[$key] ?? '';
+
+    if (!is_string($value)) {
+        return '';
+    }
+
+    $value = trim($value);
+
+    return function_exists('mb_substr')
+        ? mb_substr($value, 0, $maxLength)
+        : substr($value, 0, $maxLength);
 }
 
 /*
@@ -72,7 +103,7 @@ if (!$hubspotServiceKey) {
 |--------------------------------------------------------------------------
 */
 
-$honeypot = trim($_POST['website'] ?? '');
+$honeypot = post_text('website', 200);
 
 if ($honeypot !== '') {
     respond(400, false, 'Unable to process your request.');
@@ -84,12 +115,12 @@ if ($honeypot !== '') {
 |--------------------------------------------------------------------------
 */
 
-$name = trim($_POST['name'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$phone = trim($_POST['phone'] ?? '');
-$interest = trim($_POST['interest'] ?? '');
-$message = trim($_POST['message'] ?? '');
-$consent = trim($_POST['consent'] ?? '');
+$name     = post_text('name', 120);
+$email    = post_text('email', 254);
+$phone    = post_text('phone', 30);
+$interest = post_text('interest', 80);
+$message  = post_text('message', 2000);
+$consent  = post_text('consent', 10);
 
 /*
 |--------------------------------------------------------------------------
@@ -145,6 +176,7 @@ if (count($nameParts) > 1) {
 /*
 |--------------------------------------------------------------------------
 | HubSpot contact properties
+| (unchanged)
 |--------------------------------------------------------------------------
 */
 
@@ -162,6 +194,7 @@ $properties = [
 /*
 |--------------------------------------------------------------------------
 | HubSpot API request
+| (unchanged)
 |--------------------------------------------------------------------------
 */
 
@@ -207,6 +240,8 @@ curl_close($ch);
 |--------------------------------------------------------------------------
 | Handle connection errors
 |--------------------------------------------------------------------------
+| CHANGE 1 (continued): writes to the private log folder. The "@" stops a
+| missing folder from printing a warning into the JSON reply.
 */
 
 if ($response === false) {
@@ -217,8 +252,8 @@ if ($response === false) {
         'cURL error: ' . $curlError . PHP_EOL .
         str_repeat('-', 80) . PHP_EOL;
 
-    file_put_contents(
-        __DIR__ . '/hubspot-debug.log',
+    @file_put_contents(
+        $debugLogFile,
         $debugMessage,
         FILE_APPEND | LOCK_EX
     );
@@ -234,6 +269,8 @@ if ($response === false) {
 |--------------------------------------------------------------------------
 | Handle HubSpot API errors
 |--------------------------------------------------------------------------
+| CHANGE 1 (continued): private log folder, and only the first 500
+| characters of HubSpot's reply are kept, since it can echo visitor details.
 */
 
 if ($httpCode < 200 || $httpCode >= 300) {
@@ -241,12 +278,12 @@ if ($httpCode < 200 || $httpCode >= 300) {
     $debugMessage =
         '[' . date('Y-m-d H:i:s') . '] ' .
         'HubSpot HTTP ' . $httpCode . PHP_EOL .
-        'Response: ' . $response . PHP_EOL .
+        'Response: ' . substr((string) $response, 0, 500) . PHP_EOL .
         'cURL error: ' . $curlError . PHP_EOL .
         str_repeat('-', 80) . PHP_EOL;
 
-    file_put_contents(
-        __DIR__ . '/hubspot-debug.log',
+    @file_put_contents(
+        $debugLogFile,
         $debugMessage,
         FILE_APPEND | LOCK_EX
     );
