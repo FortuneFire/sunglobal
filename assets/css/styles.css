@@ -1,8 +1,10 @@
 /* =========================================================
    SUN GLOBAL ADVISORY SERVICES
-   Global styles, navigation, components and responsive layout
-   ========================================================= */
+   Global styles: design tokens, base elements, navigation,
+   buttons, shared components, footer and typography.
 
+   Load order: styles.css -> pages.css -> mobile.css
+   ========================================================= */
 /* 1. DESIGN TOKENS */
 :root {
   --navy: #06233f;
@@ -12,13 +14,20 @@
   --gold-light: #d9b15b;
   --cream: #f8f7f2;
   --white: #fff;
-  --text: #17324d;
-  --muted: #68798a;
-  --line: #dce1e5;
+  --text: #14304b;
+  --muted: #4d6073;
+  --line: #dde3e8;
   --section-grey: #f5f6f7;
+  --surface-tint: #f3f5f8;
   --shadow: 0 16px 45px rgba(6, 35, 63, 0.10);
   --shadow-hover: 0 20px 45px rgba(6, 35, 63, 0.14);
-  --radius: 4px;
+  --shadow-card:
+    0 1px 2px rgba(6, 35, 63, 0.06),
+    0 10px 28px rgba(6, 35, 63, 0.08);
+  --shadow-card-hover:
+    0 2px 4px rgba(6, 35, 63, 0.06),
+    0 22px 50px rgba(6, 35, 63, 0.17);
+  --radius: 14px;
   --transition: 200ms ease;
 }
 
@@ -36,9 +45,12 @@ html {
 body {
   margin: 0;
   font-family: "DM Sans", Arial, sans-serif;
+  font-size: 17px;
   color: var(--text);
   background: var(--white);
-  line-height: 1.6;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -422,13 +434,14 @@ textarea {
   align-items: center;
   justify-content: center;
   gap: 13px;
-  min-height: 44px;
-  padding: 12px 22px;
+  min-height: 50px;
+  padding: 14px 28px;
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
+  letter-spacing: 0.01em;
   text-align: center;
   cursor: pointer;
   transition:
@@ -461,26 +474,28 @@ textarea {
 .btn-dark:hover {
   background: var(--navy-3);
   color: var(--white);
-  box-shadow: 0 5px 14px rgba(6, 35, 63, 0.15);
+  box-shadow: 0 10px 26px rgba(6, 35, 63, 0.28);
   transform: translateY(-2px);
 }
 
 .btn-gold {
   background: var(--gold);
-  color: var(--white);
+  color: var(--navy);
 }
 
 .btn-gold:hover {
-  background: #a9781f;
-  color: var(--white);
-  box-shadow: 0 5px 14px rgba(196, 145, 47, 0.22);
+  background: var(--gold-light);
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgba(196, 145, 47, 0.35);
   transform: translateY(-2px);
 }
 
 .btn-light-outline {
-  border-color: rgba(255, 255, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.55);
   background: rgba(255, 255, 255, 0.08);
   color: var(--white);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .btn-light-outline:hover {
@@ -622,6 +637,18 @@ body.menu-open .nav-overlay {
    8. GENERAL SECTIONS AND TYPOGRAPHY
    ========================================================= */
 
+/* Premium text wrapping */
+h1,
+h2,
+h3,
+.hero-slide-heading {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 .section {
   padding: 100px 0;
 }
@@ -642,13 +669,13 @@ body.menu-open .nav-overlay {
 }
 
 h2 {
-  margin: 0 0 20px;
+  margin: 0 0 22px;
   color: var(--navy);
   font-family: "Playfair Display", Georgia, serif;
-  font-size: 40px;
+  font-size: clamp(32px, 4.2vw, 52px);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.8px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
 }
 
 h2 em {
@@ -661,9 +688,10 @@ h3 {
 
 .intro-copy > p:not(.eyebrow),
 .approach-copy > p:not(.eyebrow) {
+  max-width: 36em;
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 18px;
+  line-height: 1.75;
 }
 
 .intro-copy {
@@ -1185,709 +1213,298 @@ h3 {
 }
 
 /* =========================================================
-   17. TABLET AND MOBILE NAVIGATION
+   PREMIUM GLOBAL LAYER
+   Site-wide refinements migrated from the old premium.css.
    ========================================================= */
 
-@media (max-width: 980px) {
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 1. TOKENS
+   --------------------------------------------------------- */
+:root {
+  --muted: #4d6073;            /* was #68798a (4.3:1). Now 6.4:1 on white */
+  --text: #14304b;
+  --line: #dde3e8;
+  --radius: 14px;
+
+  --surface-tint: #f3f5f8;     /* background that makes white cards pop */
+
+  --shadow-card:
+    0 1px 2px rgba(6, 35, 63, 0.06),
+    0 10px 28px rgba(6, 35, 63, 0.08);
+  --shadow-card-hover:
+    0 2px 4px rgba(6, 35, 63, 0.06),
+    0 22px 50px rgba(6, 35, 63, 0.17);
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 2. BASE TYPOGRAPHY
+   --------------------------------------------------------- */
+body {
+  font-size: 17px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+
+/* Balanced headlines, no one-word last lines in paragraphs */
+h1,
+h2,
+h3,
+.hero-slide-heading {
+  text-wrap: balance;
+}
+
+
+p {
+  text-wrap: pretty;
+}
+
+
+h2 {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #53677b;
+}
+
+
+.eyebrow.light {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+
+.center-heading {
+  max-width: 700px;
+  margin-bottom: 64px;
+}
+
+
+.center-heading > p:last-child {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 3. BUTTONS
+   --------------------------------------------------------- */
+.btn {
+  min-height: 50px;
+  padding: 14px 28px;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgba(196, 145, 47, 0.35);
+}
+
+
+.btn-dark:hover {
+  box-shadow: 0 10px 26px rgba(6, 35, 63, 0.28);
+}
+
+
+.btn-light-outline {
+  border-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+
+.text-btn {
+  padding: 13px 26px;
+  font-size: 14px;
+  border-width: 1.5px;
+}
+
+
+.text-btn:hover {
+  color: var(--navy);
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 4. HEADER AND NAVIGATION (desktop only)
+   --------------------------------------------------------- */
+
+
+
+/* Header shadow deepens on scroll. Browsers without
+   scroll-driven animations simply keep the existing shadow. */
+@supports (animation-timeline: scroll()) {
+  @keyframes header-elevate {
+    from { box-shadow: 0 0 0 rgba(6, 35, 63, 0); }
+    to   { box-shadow: 0 8px 30px rgba(6, 35, 63, 0.12); }
+  }
+
   .site-header {
-    height: 70px;
-  }
-
-  .nav-wrap {
-    display: flex;
-    gap: 12px;
-  }
-
-  .nav-cta {
-    display: none !important;
-  }
-
-  .menu-toggle {
-    display: block;
-    flex: none;
-  }
-
-  .main-nav {
-    display: none;
-    position: fixed;
-    top: 70px;
-    left: 10px;
-    right: 10px;
-    z-index: 60;
-    width: auto;
-    max-height: calc(100dvh - 150px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 18px 14px 20px;
-    border: 1px solid rgba(218, 178, 101, 0.35);
-    border-radius: 14px;
-    background:
-      radial-gradient(circle at top right, rgba(54, 105, 150, 0.28), transparent 45%),
-      linear-gradient(145deg, #102f4c 0%, #08243e 55%, #04182b 100%);
-    box-shadow: 0 16px 40px rgba(3, 19, 34, 0.3);
-    color: var(--white);
-  }
-
-  .main-nav.open {
-    display: flex;
-  }
-
-  .main-nav > a:not(.btn),
-  .main-nav .dropdown-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 14px 16px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent !important;
-    color: var(--white) !important;
-    font-size: 15px;
-    font-weight: 600;
-    text-align: left;
-    white-space: normal;
-  }
-
-  .main-nav > a:not(.btn)::after,
-  .main-nav .dropdown-toggle::after {
-    display: none;
-  }
-
-  .main-nav > a:not(.btn):hover,
-  .main-nav > a:not(.btn):focus-visible,
-  .main-nav > a.active,
-  .main-nav .dropdown-toggle:hover,
-  .main-nav .dropdown-toggle:focus-visible,
-  .main-nav .dropdown-toggle.active,
-  .main-nav .nav-item.open > .dropdown-toggle {
-    background: rgba(255, 255, 255, 0.12) !important;
-    color: var(--white) !important;
-  }
-
-  .main-nav .nav-chevron {
-    border-color: var(--white);
-  }
-
-  .nav-item {
-    position: static;
-    width: 100%;
-  }
-
-  /*
-    Mobile dropdowns are controlled by the .open class.
-    Desktop hover effects must not force them open on mobile.
-  */
-
-  .nav-dropdown .dropdown-panel {
-    display: none;
-    position: static;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    border: 1px solid rgba(218, 178, 101, 0.25);
-    border-radius: 10px;
-    background: #09223a;
-    box-shadow: none;
-    overflow: visible;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
-    transition: none;
-  }
-
-  .nav-dropdown .dropdown-panel::before,
-  .nav-dropdown .dropdown-panel::after {
-    display: none;
-  }
-
-  .main-nav .nav-item.open > .dropdown-panel {
-    display: block;
-    transform: none;
-  }
-
-  .main-nav .nav-item:hover > .dropdown-panel,
-  .main-nav .nav-item:focus-within > .dropdown-panel {
-    transform: none;
-  }
-
-  .dropdown-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-    padding: 8px;
-  }
-
-  .main-nav .dropdown-link {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 12px 14px;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.07) !important;
-    color: var(--white) !important;
-  }
-
-  .main-nav .dropdown-link:hover,
-  .main-nav .dropdown-link:focus-visible,
-  .main-nav .dropdown-link.active {
-    border-color: rgba(232, 201, 135, 0.3);
-    background: rgba(255, 255, 255, 0.15) !important;
-    color: var(--white) !important;
-  }
-
-  .main-nav .dropdown-link strong {
-    display: block;
-    margin: 0;
-    color: #e8c987 !important;
-    font-size: 14px;
-  }
-
-  .main-nav .dropdown-link small {
-    display: block;
-    color: rgba(255, 255, 255, 0.82) !important;
-    font-size: 12px;
-    line-height: 1.6;
-  }
-
-  .main-nav .dropdown-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0 8px 8px;
-    padding: 13px 14px;
-    border-radius: 7px;
-    background: #e8c987 !important;
-    color: #071f35 !important;
-  }
-
-  .main-nav .dropdown-footer:hover {
-    background: #f0dba9 !important;
-  }
-
-  .main-nav .dropdown-footer a {
-    color: #071f35 !important;
-  }
-
-  /* Fixed mobile consultation button */
-
-  .nav-wrap > .nav-cta-mobile {
-    display: inline-flex !important;
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    z-index: 1100;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    width: auto;
-    min-height: 54px;
-    margin: 0;
-    padding: 14px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.65);
-    border-radius: 999px;
-    background: linear-gradient(110deg, #e8c987, #d8ad61) !important;
-    box-shadow: 0 8px 28px rgba(3, 19, 34, 0.3);
-    color: #071f35 !important;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.4;
-    text-align: center;
-    white-space: normal;
-  }
-
-  .nav-wrap > .nav-cta-mobile span {
-    color: #071f35 !important;
-  }
-
-  .nav-wrap > .nav-cta-mobile:hover,
-  .nav-wrap > .nav-cta-mobile:focus-visible {
-    background: #f0dba9 !important;
-    color: #071f35 !important;
-  }
-
-  body.menu-open .nav-wrap > .nav-cta-mobile {
-    display: none !important;
-  }
-
-  .main-nav .nav-cta-mobile {
-    display: none !important;
-  }
-
-  body {
-    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .hero h1,
-  .hero-slide-heading {
-    font-size: 46px;
-  }
-
-  .split-intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 35px;
-  }
-
-  .intro-copy {
-    max-width: 560px;
-  }
-
-  .approach-grid {
-    gap: 40px;
-  }
-
-  .three-up,
-  .four-up {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .content-block,
-  .contact-layout,
-  .solution-overview-grid,
-  .two-column {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .footer-top {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    padding: 35px 0;
-  }
-
-  .footer-links {
-    justify-content: center;
+    animation: header-elevate linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 140px;
   }
 }
 
-/* =========================================================
-   18. MOBILE LAYOUT
-   ========================================================= */
-
-@media (max-width: 760px) {
-  .container {
-    width: min(calc(100% - 32px), 600px);
-  }
-
-  .hero {
-    min-height: 680px;
-  }
-
-  .hero-image {
-    background-position: 63% center;
-  }
-
-  .hero-content {
-    padding-top: 75px;
-  }
-
-  .hero-copy-carousel {
-    min-height: 360px;
-  }
-
-  .hero h1,
-  .hero-slide-heading {
-    font-size: 42px;
-  }
-
-  .hero-copy {
-    font-size: 14px;
-  }
-
-  .hero-tag {
-    right: 25px;
-    bottom: 28px;
-    font-size: 22px;
-  }
-
-  .page-hero {
-    min-height: 390px;
-  }
-
-  .page-hero h1 {
-    font-size: 40px;
-  }
-
-  .page-hero::after {
-    background: linear-gradient(
-      90deg,
-      rgba(4, 29, 52, 0.9),
-      rgba(4, 29, 52, 0.62)
-    );
-  }
-
-  .page-hero .container {
-    padding-block: 60px;
-  }
-
-  .page-hero .lead {
-    font-size: 15px;
-  }
-
-  .quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .quick-card {
-    min-height: 105px;
-    padding: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .quick-card:nth-child(odd) {
-    border-left: 1px solid var(--line);
-  }
-
-  .quick-card:nth-child(even) {
-    border-right: 1px solid var(--line);
-  }
-
-  .quick-card .icon {
-    font-size: 25px;
-  }
-
-  .quick-card small {
-    font-size: 10px;
-  }
-
-  .section {
-    padding: 72px 0;
-  }
-
-  h2 {
-    font-size: 34px;
-  }
-
-  .solution-grid,
-  .solution-overview-grid,
-  .three-up,
-  .four-up,
-  .mini-steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .approach-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .approach-image {
-    min-height: 330px;
-  }
-
-  .approach-photo {
-    inset: 0;
-  }
-
-  .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .process-grid > div:nth-child(3) {
-    border-left: 1px solid var(--line);
-  }
-
-  .cta-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 35px;
-  }
-
-  .cta-strip-content {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .form-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .footer-meta {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .footer-bottom .container {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
-  }
-
-  .timeline-step {
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 12px;
-    padding: 20px 16px;
-  }
-
-  .timeline-step h3,
-  .process-item h3 {
-    font-size: 21px;
-  }
-
-  .process-item {
-    grid-template-columns: 58px minmax(0, 1fr);
-    gap: 12px;
-    padding: 20px 16px;
-  }
-
-  .contact-panel,
-  .form-panel {
-    padding: 24px 20px;
-  }
-
-  .quote-panel {
-    padding: 26px 20px;
-    font-size: 24px;
-  }
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 7. SECTION RHYTHM
+   --------------------------------------------------------- */
+/* Fluid rhythm: 68px on phones up to 120px on desktop */
+.section {
+  padding: clamp(68px, 9vw, 120px) 0;
 }
 
-/* =========================================================
-   19. SMALL MOBILE
-   ========================================================= */
-
-@media (max-width: 430px) {
-  .container {
-    width: calc(100% - 28px);
-  }
-
-  .brand {
-    gap: 8px;
-  }
-
-  .brand strong {
-    font-size: 18px;
-  }
-
-  .brand small {
-    font-size: 7px;
-    letter-spacing: 1.8px;
-  }
-
-  .brand-mark {
-    width: 58px;
-    height: 58px;
-  }
-
-  .hero h1,
-  .hero-slide-heading {
-    font-size: 36px;
-  }
-
-  .hero-actions .btn {
-    width: 100%;
-  }
-
-  .quick-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .quick-card {
-    justify-content: flex-start;
-    border-right: 1px solid var(--line) !important;
-    border-left: 1px solid var(--line) !important;
-    padding-inline: 20px;
-  }
-
-  .process-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .process-grid > div,
-  .process-grid > div:nth-child(3) {
-    border-left: 1px solid var(--line);
-  }
-
-  .main-nav {
-    top: 70px;
-    left: 8px;
-    right: 8px;
-    max-height: calc(100dvh - 140px);
-    padding: 14px 10px 16px;
-  }
-
-  .main-nav > a:not(.btn),
-  .main-nav .dropdown-toggle {
-    padding: 13px 14px;
-    font-size: 14px;
-  }
-
-  .nav-wrap > .nav-cta-mobile {
-    left: 8px;
-    right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-    min-height: 52px;
-    font-size: 12px;
-  }
-
-  .page-hero h1 {
-    font-size: 35px;
-  }
-
-  .page-actions .btn {
-    width: 100%;
-  }
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 12. FOOTER
+   --------------------------------------------------------- */
+.footer {
+  background: #f7f8fa;
+  border-top: 1px solid var(--line);
 }
 
-/* =========================================================
-   20. DESKTOP-ONLY NAVIGATION AND CTA
-   ========================================================= */
 
-@media (min-width: 981px) {
-  .main-nav {
-    display: flex;
-    position: static;
-    max-height: none;
-    overflow: visible;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .nav-cta {
-    display: inline-flex !important;
-  }
-
-  .nav-wrap > .nav-cta-mobile {
-    display: none !important;
-  }
-
-  body {
-    padding-bottom: 0;
-  }
-
-  body.menu-open {
-    overflow: auto;
-  }
+.footer-links a {
+  position: relative;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
 }
 
-/* =========================================================
-   21. REDUCED MOTION ACCESSIBILITY
-   ========================================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .page-hero-video {
-    display: none;
-  }
-
-  .hero-slide {
-    transition: none;
-  }
+/* Gold underline grows in on hover */
+.footer-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms ease;
 }
+
+
+.footer-links a:hover {
+  color: var(--navy);
+}
+
+
+.footer-links a:hover::after,
+.footer-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+
+.footer-meta {
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+
+.footer-bottom {
+  padding: 22px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 13. INNER PAGES - same card and type system sitewide
+   --------------------------------------------------------- */
+.info-card,
+.feature-card,
+.solution-feature-card,
+.panel-image,
+.quote-panel,
+.contact-panel,
+.form-panel,
+.note-box,
+.process-item,
+.timeline-step,
+.mini-steps > div {
+  border-radius: 18px;
+  border-color: rgba(6, 35, 63, 0.07);
+  box-shadow: var(--shadow-card);
+}
+
+
+.info-card:hover,
+.feature-card:hover,
+.solution-feature-card:hover,
+.mini-steps > div:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+
+.info-card,
+.feature-card,
+.solution-feature-card {
+  padding: 32px 28px;
+}
+
+
+.info-card p,
+.feature-card p,
+.solution-feature-card p,
+.timeline-step p,
+.process-item p,
+.mini-steps p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+
+.solution-feature-card ul,
+.detail-list {
+  font-size: 16px;
+}
+
+
+.content-grid {
+  gap: 24px;
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 14. INTERACTION DETAILS
+   --------------------------------------------------------- */
+
+
+.btn:focus-visible,
+.text-btn:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 15. MOBILE (= 760px)
+   --------------------------------------------------------- */
+
+
+
 /* =========================================================
-   SUN GLOBAL ADVISORY SERVICES
-   Global styles, navigation, components and responsive layout
+   SOLUTIONS CAROUSEL: POSITION DOTS
+   Built by solutions-dots.js. Hidden unless the cards swipe.
    ========================================================= */
-
-/* ==============================
-   Fixed Mobile Consultation CTA
-============================== */
-
-/* Hide on desktop */
-/* Fixed Mobile Consultation CTA */
-.nav-cta-mobile {
+.solution-dots {
   display: none;
-}
-
-@media (max-width: 980px) {
-  .nav-cta-mobile {
-    position: fixed;
-    right: 16px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    left: 16px;
-    z-index: 1300;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    min-height: 54px;
-    margin: 0;
-    padding: 14px 20px;
-
-    color: #fff;
-    background: #06233f;
-    border: 1px solid #06233f;
-    border-radius: 8px;
-    box-shadow: 0 8px 26px rgba(4, 26, 46, 0.25);
-
-    font-size: 0.95rem;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(12px);
-    transition:
-      opacity 220ms ease,
-      transform 220ms ease,
-      visibility 220ms ease;
-  }
-
-  .nav-cta-mobile.is-visible {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-  }
-
-  .nav-cta-mobile:hover {
-    color: #fff;
-    background: #123b5b;
-  }
-
-  body {
-    padding-bottom: 90px;
-  }
-
-  body.contact-page {
-    padding-bottom: 0;
-  }
-
-  body.contact-page .nav-cta-mobile {
-    display: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .nav-cta-mobile {
-    right: 12px;
-    left: 12px;
-    min-height: 52px;
-    padding: 13px 16px;
-    font-size: 0.92rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav-cta-mobile {
-    transition: none;
-  }
 }

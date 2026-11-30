@@ -1,4 +1,3 @@
-
 /* =========================
    Navigation Setup
 ========================= */
@@ -292,6 +291,122 @@ if (mobileCta && !isContactPage) {
   // Set the correct state on initial page load.
   updateMobileCta();
 }
+
+
+/* =========================
+   Solutions Carousel Dots (mobile)
+   Builds position dots under the swipeable solution cards.
+   Styled in mobile.css and hidden on larger screens.
+   Wrapped in a function so its variables stay private.
+========================= */
+
+(function initSolutionDots() {
+  const grid = document.querySelector(".solution-grid");
+  if (!grid) return;
+
+  const cards = [...grid.querySelectorAll(".solution-card")];
+  if (cards.length < 2) return;
+
+  const dotsNav = document.createElement("div");
+  dotsNav.className = "solution-dots";
+  dotsNav.setAttribute("role", "group");
+  dotsNav.setAttribute("aria-label", "Choose a solution");
+
+  // Distance from the grid's left edge (plus padding) to a card's left edge.
+  const offsetOf = (card) => {
+    const padLeft =
+      parseFloat(getComputedStyle(grid).paddingLeft) || 0;
+
+    return (
+      card.getBoundingClientRect().left -
+      grid.getBoundingClientRect().left -
+      padLeft
+    );
+  };
+
+  const scrollToCard = (index) => {
+    grid.scrollTo({
+      left: grid.scrollLeft + offsetOf(cards[index]),
+      behavior: reducedMotion ? "auto" : "smooth"
+    });
+  };
+
+  const dots = cards.map((card, index) => {
+    const title = card.querySelector("h3");
+    const label = title
+      ? title.textContent.trim()
+      : `Card ${index + 1}`;
+
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "solution-dot";
+
+    dot.setAttribute(
+      "aria-label",
+      `Show ${label} (${index + 1} of ${cards.length})`
+    );
+
+    dot.addEventListener("click", () => scrollToCard(index));
+
+    dotsNav.appendChild(dot);
+
+    return dot;
+  });
+
+  grid.insertAdjacentElement("afterend", dotsNav);
+
+  const currentIndex = () => {
+    // At the far right the last card can never reach the start edge.
+    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2) {
+      return cards.length - 1;
+    }
+
+    let bestIndex = 0;
+    let bestDistance = Infinity;
+
+    cards.forEach((card, index) => {
+      const distance = Math.abs(offsetOf(card));
+
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestIndex = index;
+      }
+    });
+
+    return bestIndex;
+  };
+
+  let dotsTicking = false;
+
+  const updateDots = () => {
+    dotsTicking = false;
+
+    const active = currentIndex();
+
+    dots.forEach((dot, index) => {
+      if (index === active) {
+        dot.setAttribute("aria-current", "true");
+      } else {
+        dot.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const requestDotsUpdate = () => {
+    if (dotsTicking) return;
+
+    dotsTicking = true;
+    window.requestAnimationFrame(updateDots);
+  };
+
+  grid.addEventListener("scroll", requestDotsUpdate, {
+    passive: true
+  });
+
+  window.addEventListener("resize", requestDotsUpdate);
+
+  updateDots();
+})();
 
 
 /* =========================

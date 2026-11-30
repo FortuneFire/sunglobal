@@ -65,6 +65,10 @@ The HubSpot integration is handled on the server so that the API credentials are
 ├── api/
 │   └── submit-form.php
 ├── assets/
+│   └── css/
+│       ├── styles.css
+│       ├── pages.css
+│       └── mobile.css
 ├── solutions/
 │   ├── protection.html
 │   ├── investments.html
@@ -77,7 +81,6 @@ The HubSpot integration is handled on the server so that the API credentials are
 ├── how-it-works.html
 ├── contact.html
 ├── 404.html
-├── styles.css
 ├── script.js
 ├── .htaccess
 ├── robots.txt

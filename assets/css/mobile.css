@@ -1,0 +1,2034 @@
+﻿/* =========================================================
+   SUN GLOBAL ADVISORY SERVICES - RESPONSIVE STYLES
+   All tablet and mobile rules, plus the responsive parts of
+   the old premium.css layer.
+
+   Load order: styles.css -> pages.css -> mobile.css
+   ========================================================= */
+/* =========================================================
+   17. TABLET AND MOBILE NAVIGATION
+   ========================================================= */
+
+@media (max-width: 980px) {
+  .site-header {
+    height: 70px;
+  }
+
+  .nav-wrap {
+    display: flex;
+    gap: 12px;
+  }
+
+  .nav-cta {
+    display: none !important;
+  }
+
+  .menu-toggle {
+    display: block;
+    flex: none;
+  }
+
+  .main-nav {
+    display: none;
+    position: fixed;
+    top: 70px;
+    left: 10px;
+    right: 10px;
+    z-index: 60;
+    width: auto;
+    max-height: calc(100dvh - 150px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 18px 14px 20px;
+    border: 1px solid rgba(218, 178, 101, 0.35);
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at top right, rgba(54, 105, 150, 0.28), transparent 45%),
+      linear-gradient(145deg, #102f4c 0%, #08243e 55%, #04182b 100%);
+    box-shadow: 0 16px 40px rgba(3, 19, 34, 0.3);
+    color: var(--white);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav > a:not(.btn),
+  .main-nav .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent !important;
+    color: var(--white) !important;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .main-nav > a:not(.btn)::after,
+  .main-nav .dropdown-toggle::after {
+    display: none;
+  }
+
+  .main-nav > a:not(.btn):hover,
+  .main-nav > a:not(.btn):focus-visible,
+  .main-nav > a.active,
+  .main-nav .dropdown-toggle:hover,
+  .main-nav .dropdown-toggle:focus-visible,
+  .main-nav .dropdown-toggle.active,
+  .main-nav .nav-item.open > .dropdown-toggle {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: var(--white) !important;
+  }
+
+  .main-nav .nav-chevron {
+    border-color: var(--white);
+  }
+
+  .nav-item {
+    position: static;
+    width: 100%;
+  }
+
+  /*
+    Mobile dropdowns are controlled by the .open class.
+    Desktop hover effects must not force them open on mobile.
+  */
+
+  .nav-dropdown .dropdown-panel {
+    display: none;
+    position: static;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(218, 178, 101, 0.25);
+    border-radius: 10px;
+    background: #09223a;
+    box-shadow: none;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+
+  .nav-dropdown .dropdown-panel::before,
+  .nav-dropdown .dropdown-panel::after {
+    display: none;
+  }
+
+  .main-nav .nav-item.open > .dropdown-panel {
+    display: block;
+    transform: none;
+  }
+
+  .main-nav .nav-item:hover > .dropdown-panel,
+  .main-nav .nav-item:focus-within > .dropdown-panel {
+    transform: none;
+  }
+
+  .dropdown-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .main-nav .dropdown-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: var(--white) !important;
+  }
+
+  .main-nav .dropdown-link:hover,
+  .main-nav .dropdown-link:focus-visible,
+  .main-nav .dropdown-link.active {
+    border-color: rgba(232, 201, 135, 0.3);
+    background: rgba(255, 255, 255, 0.15) !important;
+    color: var(--white) !important;
+  }
+
+  .main-nav .dropdown-link strong {
+    display: block;
+    margin: 0;
+    color: #e8c987 !important;
+    font-size: 14px;
+  }
+
+  .main-nav .dropdown-link small {
+    display: block;
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .main-nav .dropdown-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 8px 8px;
+    padding: 13px 14px;
+    border-radius: 7px;
+    background: #e8c987 !important;
+    color: #071f35 !important;
+  }
+
+  .main-nav .dropdown-footer:hover {
+    background: #f0dba9 !important;
+  }
+
+  .main-nav .dropdown-footer a {
+    color: #071f35 !important;
+  }
+
+  /* Fixed mobile consultation button */
+
+  .nav-wrap > .nav-cta-mobile {
+    display: inline-flex !important;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 1100;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: auto;
+    min-height: 54px;
+    margin: 0;
+    padding: 14px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 999px;
+    background: linear-gradient(110deg, #e8c987, #d8ad61) !important;
+    box-shadow: 0 8px 28px rgba(3, 19, 34, 0.3);
+    color: #071f35 !important;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .nav-wrap > .nav-cta-mobile span {
+    color: #071f35 !important;
+  }
+
+  .nav-wrap > .nav-cta-mobile:hover,
+  .nav-wrap > .nav-cta-mobile:focus-visible {
+    background: #f0dba9 !important;
+    color: #071f35 !important;
+  }
+
+  body.menu-open .nav-wrap > .nav-cta-mobile {
+    display: none !important;
+  }
+
+  .main-nav .nav-cta-mobile {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    font-size: 46px;
+  }
+
+  .split-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .intro-copy {
+    max-width: 560px;
+  }
+
+  .three-up,
+  .four-up {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .content-block,
+  .solution-overview-grid,
+  .two-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 35px 0;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+
+/* =========================================================
+   18. MOBILE LAYOUT
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .container {
+    width: min(calc(100% - 32px), 600px);
+  }
+
+  .hero {
+    min-height: 680px;
+  }
+
+  .hero-image {
+    background-position: 63% center;
+  }
+
+  .hero-content {
+    padding-top: 75px;
+  }
+
+  .hero-copy-carousel {
+    min-height: 360px;
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    font-size: 42px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+  }
+
+  .hero-tag {
+    right: 25px;
+    bottom: 28px;
+    font-size: 22px;
+  }
+
+  .page-hero {
+    min-height: 390px;
+  }
+
+  .page-hero h1 {
+    font-size: 40px;
+  }
+
+  .page-hero::after {
+    background: linear-gradient(
+      90deg,
+      rgba(4, 29, 52, 0.9),
+      rgba(4, 29, 52, 0.62)
+    );
+  }
+
+  .page-hero .container {
+    padding-block: 60px;
+  }
+
+  .page-hero .lead {
+    font-size: 15px;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-card {
+    min-height: 105px;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quick-card:nth-child(odd) {
+    border-left: 1px solid var(--line);
+  }
+
+  .quick-card:nth-child(even) {
+    border-right: 1px solid var(--line);
+  }
+
+  .quick-card small {
+    ;
+  }
+
+  .section {
+    ;
+  }
+
+  h2 {
+    ;
+  }
+
+  .solution-grid,
+  .solution-overview-grid,
+  .three-up,
+  .four-up,
+  .mini-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approach-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approach-image {
+    min-height: 330px;
+  }
+
+  .approach-photo {
+    ;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cta-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .cta-strip-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .footer-bottom .container {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .timeline-step {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 16px;
+  }
+
+  .timeline-step h3,
+  .process-item h3 {
+    font-size: 21px;
+  }
+
+  .process-item {
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 16px;
+  }
+
+  .contact-panel,
+  .form-panel {
+    padding: 24px 20px;
+  }
+
+  .quote-panel {
+    padding: 26px 20px;
+    font-size: 24px;
+  }
+}
+
+/* =========================================================
+   19. SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 430px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand strong {
+    font-size: 18px;
+  }
+
+  .brand small {
+    font-size: 7px;
+    letter-spacing: 1.8px;
+  }
+
+  .brand-mark {
+    width: 58px;
+    height: 58px;
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    font-size: 36px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .quick-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-card {
+    justify-content: flex-start;
+    padding-inline: 20px;
+  }
+
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main-nav {
+    top: 70px;
+    left: 8px;
+    right: 8px;
+    max-height: calc(100dvh - 140px);
+    padding: 14px 10px 16px;
+  }
+
+  .main-nav > a:not(.btn),
+  .main-nav .dropdown-toggle {
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  .nav-wrap > .nav-cta-mobile {
+    left: 8px;
+    right: 8px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    min-height: 52px;
+    font-size: 12px;
+  }
+
+  .page-hero h1 {
+    font-size: 35px;
+  }
+
+  .page-actions .btn {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   20. DESKTOP-ONLY NAVIGATION AND CTA
+   ========================================================= */
+
+@media (min-width: 981px) {
+  .main-nav {
+    display: flex;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nav-cta {
+    display: inline-flex !important;
+  }
+
+  .nav-wrap > .nav-cta-mobile {
+    display: none !important;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  body.menu-open {
+    overflow: auto;
+  }
+}
+
+/* =========================================================
+   21. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .page-hero-video {
+    display: none;
+  }
+
+  .hero-slide {
+    transition: none;
+  }
+}
+/* =========================================================
+   SUN GLOBAL ADVISORY SERVICES
+   Global styles, navigation, components and responsive layout
+   ========================================================= */
+
+/* ==============================
+   Fixed Mobile Consultation CTA
+============================== */
+
+/* Hide on desktop */
+/* Fixed Mobile Consultation CTA */
+.nav-cta-mobile {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .nav-cta-mobile {
+    position: fixed;
+    right: 16px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 16px;
+    z-index: 1300;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 0;
+
+    color: #fff;
+    background: #06233f;
+    border: 1px solid #06233f;
+    border-radius: 8px;
+    box-shadow: 0 8px 26px rgba(4, 26, 46, 0.25);
+
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 220ms ease;
+  }
+
+  .nav-cta-mobile.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-cta-mobile:hover {
+    color: #fff;
+    background: #123b5b;
+  }
+
+  body {
+    padding-bottom: 90px;
+  }
+
+  body.contact-page {
+    padding-bottom: 0;
+  }
+
+  body.contact-page .nav-cta-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-cta-mobile {
+    right: 12px;
+    left: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta-mobile {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE RULES (original mobile.css)
+   ========================================================= */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-image {
+    background-position: 63% center;
+  }
+
+  .hero-content {
+    padding-top: 60px;
+    padding-bottom: 65px;
+  }
+
+  .hero-copy-carousel {
+    min-height: 0;
+  }
+
+  .hero-slide {
+    position: relative;
+    inset: auto;
+    display: none;
+  }
+
+  .hero-slide.is-active {
+    display: block;
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    max-width: 100%;
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 18px;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-tag {
+    right: 20px;
+    bottom: 22px;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding-top: 45px;
+    padding-bottom: 55px;
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    font-size: 34px;
+  }
+
+  .hero-copy {
+    font-size: 14px;
+  }
+
+  .hero-tag {
+    right: 16px;
+    bottom: 16px;
+    font-size: 19px;
+  }
+}
+
+/* =========================================================
+   Homepage quick links
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-card {
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 22px 16px;
+    min-width: 0;
+  }
+
+  .quick-card .icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .quick-card strong {
+    ;
+    ;
+  }
+
+  .quick-card small {
+    ;
+    ;
+  }
+
+  .quick-card > div {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .quick-card {
+    gap: 9px;
+    padding: 18px 12px;
+  }
+
+  .quick-card .icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .quick-card strong {
+    ;
+  }
+
+  .quick-card small {
+    ;
+  }
+}
+
+/* =========================================================
+   Homepage solutions and approach
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .solution-grid {
+    grid-template-columns: 1fr;
+    ;
+  }
+
+  .solution-card {
+    width: 100%;
+  }
+
+  .card-image {
+    ;
+  }
+
+  .card-body {
+    ;
+  }
+
+  .card-body p {
+    ;
+    ;
+  }
+
+  .approach-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .approach-image {
+    min-height: 300px;
+  }
+
+  .approach-photo {
+    ;
+  }
+
+  .image-quote {
+    ;
+    ;
+  }
+
+  .approach-copy {
+    min-width: 0;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    ;
+    ;
+  }
+
+  .benefits div {
+    ;
+  }
+
+  .benefits strong {
+    ;
+  }
+}
+
+@media (max-width: 430px) {
+  .card-image {
+    ;
+  }
+
+  .approach-image {
+    min-height: 260px;
+  }
+
+  .benefits {
+    ;
+  }
+}
+
+/* =========================================================
+   Homepage process steps and consultation CTA
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .process-grid > div {
+    padding: 22px 18px;
+  }
+
+  .process-grid h3 {
+    ;
+    line-height: 1.3;
+  }
+
+  .process-grid p {
+    ;
+    ;
+  }
+
+  .cta-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cta-section {
+    padding: 48px 0;
+  }
+
+  .cta-grid .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 430px) {
+  .process-grid > div {
+    padding: 20px 14px;
+  }
+
+  .process-grid h3 {
+    ;
+  }
+
+  .process-grid p {
+    ;
+  }
+}
+
+/* =========================================================
+   PREMIUM MOBILE REFINEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  /* Section rhythm */
+  .section {
+    ;
+  }
+
+  .container {
+    width: min(100% - 36px, 1160px);
+  }
+
+  /* Hero typography */
+  .hero h1,
+  .hero-slide-heading {
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+  }
+
+  .hero-copy {
+    max-width: 340px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    letter-spacing: 0.2px;
+  }
+
+  /* Quick links */
+  .quick-grid {
+    ;
+    ;
+  }
+
+  .quick-card {
+    min-height: 116px;
+    padding: 20px 14px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .quick-card strong {
+    letter-spacing: 0.1px;
+  }
+
+  /* Solution cards */
+  .solution-grid {
+    gap: 24px;
+  }
+
+  .solution-card {
+    ;
+    ;
+    ;
+  }
+
+  .card-image {
+    ;
+  }
+
+  .card-body {
+    ;
+  }
+
+  .card-body h3 {
+    ;
+    ;
+    margin-bottom: 10px;
+  }
+
+  .card-body p {
+    ;
+    ;
+    color: var(--muted);
+  }
+
+  .solution-card .card-body > a {
+    margin-top: 12px;
+    ;
+  }
+
+  /* Approach section */
+  .approach-grid {
+    gap: 34px;
+  }
+
+  .approach-image {
+    min-height: 290px;
+  }
+
+  .image-quote {
+    ;
+    ;
+    line-height: 1.2;
+  }
+
+  .approach-copy > p:not(.eyebrow) {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  /* Benefits */
+  .benefits {
+    ;
+  }
+
+  .benefits div {
+    line-height: 1.65;
+  }
+
+  .benefits strong {
+    ;
+  }
+
+  /* Process */
+  .process-grid > div {
+    min-width: 0;
+    padding: 24px 18px;
+    background: transparent;
+  }
+
+  .process-grid b {
+    ;
+  }
+
+  .process-grid h3 {
+    ;
+    ;
+  }
+
+  .process-grid p {
+    ;
+  }
+
+  /* Consultation */
+  .cta-section {
+    padding: 58px 0;
+  }
+
+  .cta-grid {
+    gap: 30px;
+  }
+
+  .cta-section h2 {
+    ;
+    line-height: 1.15;
+    ;
+  }
+
+  .cta-section > div > p:not(.eyebrow) {
+    ;
+    ;
+  }
+
+}
+
+@media (max-width: 430px) {
+
+  .section {
+    ;
+  }
+
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .card-image {
+    ;
+  }
+
+  .card-body {
+    ;
+  }
+
+  .card-body h3 {
+    ;
+  }
+
+  .approach-image {
+    min-height: 255px;
+  }
+
+  .process-grid > div {
+    padding: 22px 14px;
+  }
+
+  .process-grid h3 {
+    ;
+  }
+
+  .cta-section h2 {
+    ;
+  }
+}
+
+/* =========================================================
+   CONTACT PAGE - MOBILE LAYOUT REFINEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+
+  .contact-panel,
+  .form-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 26px 22px;
+    box-sizing: border-box;
+  }
+
+  .contact-panel h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    overflow-wrap: normal;
+  }
+
+  .detail-list {
+    gap: 12px;
+  }
+
+  .contact-layout .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .contact-form,
+  .contact-form label,
+  .form-panel label {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .form-panel input,
+  .form-panel select,
+  .form-panel textarea {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .contact-form .btn {
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .checkbox-row {
+    gap: 10px;
+    line-height: 1.6;
+  }
+
+  .checkbox-row input {
+    flex: 0 0 auto;
+    margin-top: 4px;
+  }
+
+  /* Enquiry process */
+  .container.narrow .mini-steps {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mini-steps > div {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-align: left;
+    padding: 22px;
+    min-width: 0;
+  }
+
+  .mini-steps > div strong {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+
+  .mini-steps > div p {
+    margin: 0;
+    min-width: 0;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 430px) {
+
+  .contact-panel,
+  .form-panel {
+    padding: 22px 18px;
+  }
+
+  .contact-panel h2 {
+    font-size: 28px;
+  }
+
+  .mini-steps > div {
+    padding: 18px;
+    gap: 14px;
+  }
+}
+
+/* =========================================================
+   CONTACT PAGE - PREMIUM HERO AND FORM REFINEMENT
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+  /* Contact hero */
+  .hero-contact {
+    min-height: 0;
+  }
+
+  .hero-contact .container {
+    padding-top: 58px;
+    padding-bottom: 62px;
+  }
+
+  .hero-contact h1 {
+    max-width: 340px;
+    font-size: clamp(34px, 8.5vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    margin-bottom: 18px;
+  }
+
+  .hero-contact .lead {
+    max-width: 540px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Contact details panel */
+  .contact-panel {
+    padding: 28px 24px;
+  }
+
+  .contact-panel h2 {
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+    margin-bottom: 20px;
+  }
+
+  .detail-list {
+    row-gap: 16px;
+  }
+
+  /* Form panel */
+  .form-panel {
+    padding: 28px 24px;
+  }
+
+  .form-panel label span {
+    margin-bottom: 9px;
+    ;
+    letter-spacing: 0.15px;
+  }
+
+  .form-panel input,
+  .form-panel select,
+  .form-panel textarea {
+    ;
+    ;
+    line-height: 1.5;
+  }
+
+  .form-panel input,
+  .form-panel select {
+    min-height: 48px;
+  }
+
+  .form-panel textarea {
+    min-height: 130px;
+  }
+
+  .form-panel .btn {
+    min-height: 50px;
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 430px) {
+
+  .hero-contact .container {
+    padding-top: 48px;
+    padding-bottom: 52px;
+  }
+
+  .hero-contact h1 {
+    font-size: 34px;
+  }
+
+  .hero-contact .lead {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .contact-panel,
+  .form-panel {
+    padding: 24px 20px;
+  }
+}
+
+/* =========================================================
+   PREMIUM RESPONSIVE LAYER
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 4. HEADER AND NAVIGATION (desktop only)
+   --------------------------------------------------------- */
+@media (min-width: 981px) {
+  .site-header {
+    height: 84px;
+  }
+
+  .main-nav {
+    font-size: 15px;
+    gap: 6px;
+  }
+
+  .main-nav > a:not(.btn),
+  .main-nav .dropdown-toggle {
+    padding: 12px 16px;
+  }
+
+  .main-nav > a:not(.btn)::after,
+  .main-nav .dropdown-toggle::after {
+    left: 16px;
+    right: 16px;
+  }
+
+  .dropdown-link strong {
+    font-size: 15px;
+  }
+
+  .dropdown-link small {
+    font-size: 13.5px;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 5. HERO
+   --------------------------------------------------------- */
+
+
+@media (min-width: 761px) {
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero-content {
+    padding-top: 100px;
+    padding-bottom: 128px;
+  }
+
+  .hero-copy-carousel {
+    min-height: 430px;
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    max-width: 720px;
+    margin-bottom: 26px;
+    font-size: clamp(46px, 5.4vw, 68px);
+    line-height: 1.07;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-copy {
+    max-width: 560px;
+    margin-bottom: 36px;
+    font-size: 19px;
+    line-height: 1.65;
+  }
+
+  .hero-tag {
+    right: max(24px, calc((100vw - 1160px) / 2));
+    bottom: 140px;
+    font-size: 30px;
+  }
+}
+
+
+/* Short laptop screens: keep the floating cards above the fold */
+@media (min-width: 761px) and (max-height: 800px) {
+  .hero-content {
+    padding-top: 64px;
+    padding-bottom: 112px;
+  }
+
+  .hero-copy-carousel {
+    min-height: 400px;
+  }
+
+  .hero h1,
+  .hero-slide-heading {
+    font-size: clamp(44px, 5vw, 60px);
+  }
+}
+
+
+/* The tagline repeats the hero message and collides with the
+   floating quick links on smaller screens, so hide it there. */
+@media (max-width: 1100px) {
+  .hero-tag {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 6. QUICK LINKS - floating cards that overlap the hero
+   --------------------------------------------------------- */
+
+
+
+/* Four across only where there is room for the text */
+@media (min-width: 761px) and (max-width: 1040px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-links,
+  .quick-links.section-alt {
+    --qk-overlap: 48px;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 7. SECTION RHYTHM
+   --------------------------------------------------------- */
+
+
+@media (min-width: 761px) {
+  .split-intro {
+    grid-template-columns: 440px minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .cta-section {
+    padding: 110px 0;
+  }
+}
+
+
+@media (min-width: 981px) {
+  /* Column stays in view while the cards scroll past */
+  .intro-copy {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+
+/* Narrower desktops: slimmer column so the cards keep their width */
+@media (min-width: 981px) and (max-width: 1180px) {
+  .split-intro {
+    grid-template-columns: 400px minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .intro-copy h2 {
+    font-size: 36px;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 9. APPROACH - the single deep-navy statement section
+   --------------------------------------------------------- */
+
+
+@media (min-width: 761px) {
+  .approach-image {
+    min-height: 560px;
+  }
+}
+
+
+@media (max-width: 760px) {
+  .approach-image::before {
+    display: none;
+  }
+}
+
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  .benefits div {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .benefits span {
+    width: 42px;
+    height: 42px;
+  }
+
+  .benefits strong {
+    font-size: 15px;
+  }
+}
+
+
+@media (max-width: 560px) {
+  .benefits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 11. CONSULTATION CTA
+   --------------------------------------------------------- */
+
+
+@media (min-width: 761px) {
+  .cta-action {
+    justify-self: end;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 12. FOOTER
+   --------------------------------------------------------- */
+
+
+@media (min-width: 981px) {
+  .footer-top {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "brand links"
+      "meta  meta";
+    align-items: center;
+    gap: 0 40px;
+    min-height: 0;
+    padding-top: 44px;
+  }
+
+  .footer-top .brand {
+    grid-area: brand;
+  }
+
+  .footer-top .brand-mark {
+    width: 76px;
+    height: 76px;
+  }
+
+  .footer-links {
+    grid-area: links;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 40px;
+  }
+
+  .footer-meta {
+    grid-area: meta;
+    justify-content: center;
+    margin-top: 36px;
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+}
+
+
+@media (max-width: 980px) {
+  .footer-links {
+    gap: 6px 28px;
+  }
+
+  .footer-meta {
+    font-size: 12px;
+    padding-bottom: 8px;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 13. INNER PAGES - same card and type system sitewide
+   --------------------------------------------------------- */
+
+
+@media (min-width: 761px) {
+  .page-hero h1 {
+    font-size: clamp(42px, 5vw, 62px);
+    letter-spacing: -0.025em;
+  }
+
+  .page-hero .lead {
+    max-width: 660px;
+    font-size: 19px;
+  }
+}
+
+/* ---------------------------------------------------------
+   PREMIUM LAYER - 15. MOBILE (= 760px)
+   --------------------------------------------------------- */
+@media (max-width: 760px) {
+  body {
+    font-size: 16px;
+  }
+
+  .hero-content {
+    padding-bottom: 96px;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  .hero-actions .btn {
+    font-size: 15px;
+    min-height: 54px;
+  }
+
+  .quick-links,
+  .quick-links.section-alt {
+    --qk-overlap: 36px;
+  }
+
+  .quick-links + .solutions {
+    padding-top: 56px;
+  }
+
+  .quick-grid {
+    gap: 12px;
+  }
+
+  .quick-card,
+  .quick-card:first-child {
+    min-height: 0;
+    padding: 18px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .quick-card strong {
+    font-size: 15px;
+  }
+
+  .quick-card small {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .intro-copy > p:not(.eyebrow),
+  .approach-copy > p:not(.eyebrow),
+  .cta-section > div > p:not(.eyebrow) {
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+
+  .center-heading {
+    margin-bottom: 40px;
+  }
+
+  .center-heading > p:last-child {
+    font-size: 17px;
+  }
+
+  .card-image {
+    height: 200px;
+  }
+
+  .card-body {
+    padding: 24px 22px 26px;
+  }
+
+  .card-body h3 {
+    font-size: 24px;
+  }
+
+  .card-body p {
+    min-height: 0;
+    font-size: 15.5px;
+  }
+
+  .solution-card .card-body > a {
+    font-size: 14px;
+  }
+
+  .approach-photo {
+    inset: 0;
+  }
+
+  .benefits div {
+    font-size: 15px;
+  }
+
+  .benefits strong {
+    font-size: 15px;
+  }
+
+  .process-grid > div,
+  .process-grid > div:nth-child(n) {
+    padding: 34px 20px 26px;
+  }
+
+  .process-grid > div::before {
+    left: 20px;
+  }
+
+  .process-grid h3 {
+    font-size: 22px;
+  }
+
+  .process-grid p {
+    font-size: 15px;
+  }
+
+  .footer-links {
+    font-size: 15px;
+  }
+}
+
+
+@media (max-width: 430px) {
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .process-grid > div,
+  .process-grid > div:nth-child(n) {
+    padding: 34px 24px 26px;
+  }
+
+  .process-grid > div::before {
+    left: 24px;
+  }
+}
+
+
+
+/* =========================================================
+   MOBILE EXPERIENCE (<= 760px)
+   Goal: shorter scroll, clearer hierarchy, thumb-friendly.
+   ========================================================= */
+@media (max-width: 760px) {
+
+  /* Hero: on phones the text spans the full width, so darken evenly */
+  .hero-overlay {
+    background:
+      linear-gradient(180deg, rgba(4, 29, 52, 0.45) 0%, rgba(4, 29, 52, 0.7) 100%);
+  }
+
+  /* Solutions: swipeable row of full cards. The next card peeks in
+     from the right so it is obvious there is more. */
+  .solution-grid {
+    display: flex;
+    gap: 14px;
+    /* bleed to the screen edges while the first card aligns with the text */
+    margin-inline: calc(50% - 50vw);
+    padding: 6px calc(50vw - 50%) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc(50vw - 50%);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .solution-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .solution-card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 min(82%, 340px);
+    scroll-snap-align: start;
+    border-radius: 18px;
+  }
+
+  .solution-card:hover {
+    transform: none;
+  }
+
+  .solution-card .card-image {
+    height: 180px;
+    min-height: 0;
+  }
+
+  .solution-card .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 22px 24px;
+  }
+
+  .solution-card .card-body h3 {
+    margin-bottom: 8px;
+    font-size: 23px;
+  }
+
+  .solution-card .card-body p {
+    margin-bottom: 18px;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  /* Link sits at the bottom so all four cards line up */
+  .solution-card .card-body > a {
+    align-self: flex-start;
+    margin-top: auto;
+    font-size: 14px;
+  }
+
+  /* Approach: taller photo, benefits as a 2x2 grid */
+  .approach-image {
+    min-height: 340px;
+  }
+
+  .image-quote {
+    left: 24px;
+    bottom: 30px;
+    max-width: 260px;
+    font-size: 26px;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .benefits div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 16px;
+  }
+
+  .benefits span {
+    width: 44px;
+    height: 44px;
+  }
+
+  .benefits strong {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* Process: compact numbered list */
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .process-grid > div,
+  .process-grid > div:nth-child(n) {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    padding: 20px 18px;
+  }
+
+  .process-grid > div::before {
+    display: none;
+  }
+
+  .process-grid b {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f6f0df;
+    color: #8a611b;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .process-grid h3 {
+    margin: 2px 0 4px;
+    font-size: 21px;
+  }
+
+  .process-grid p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  /* CTA */
+  .cta-section h2 {
+    font-size: 34px;
+  }
+
+  /* Footer: centre everything, including the logo */
+  .footer-top .brand {
+    justify-self: center;
+  }
+
+  .footer-top {
+    gap: 22px;
+    padding: 36px 0 28px;
+  }
+
+  .footer-bottom {
+    padding-bottom: 20px;
+  }
+}
+
+
+@media (max-width: 430px) {
+  .solution-card .card-image {
+    height: 165px;
+  }
+
+  .process-grid > div,
+  .process-grid > div:nth-child(n) {
+    padding: 18px 16px;
+  }
+}
+
+
+@media (max-width: 760px) {
+  .solution-dots {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin-top: -14px;
+  }
+
+  /* 28px tap area around a small visual dot */
+  .solution-dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .solution-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(6, 35, 63, 0.22);
+    transition: width 220ms ease, background-color 220ms ease;
+  }
+
+  .solution-dot[aria-current="true"]::before {
+    width: 26px;
+    background: var(--gold);
+  }
+}
